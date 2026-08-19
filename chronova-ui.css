@@ -1,0 +1,4714 @@
+:root {
+    --cx-bg: #f5f6ff;
+    --cx-surface: rgba(255, 255, 255, .82);
+    --cx-surface-solid: #fff;
+    --cx-surface-2: #eef0ff;
+    --cx-text: #17183f;
+    --cx-muted: #74759a;
+    --cx-line: rgba(103, 91, 255, .13);
+    --cx-primary: #665cff;
+    --cx-primary-2: #8b7dff;
+    --cx-glow: rgba(102, 92, 255, .22);
+    --cx-shadow: 0 18px 55px rgba(35, 29, 105, .10);
+    --cx-radius: 22px;
+    --cx-sidebar: 246px
+}
+
+html[data-cx-theme=dark] {
+    --cx-bg: #08091a;
+    --cx-surface: rgba(17, 19, 43, .82);
+    --cx-surface-solid: #111329;
+    --cx-surface-2: #171a38;
+    --cx-text: #f4f3ff;
+    --cx-muted: #9a9bbd;
+    --cx-line: rgba(145, 133, 255, .18);
+    --cx-primary: #8176ff;
+    --cx-primary-2: #a69cff;
+    --cx-glow: rgba(129, 118, 255, .28);
+    --cx-shadow: 0 22px 70px rgba(0, 0, 0, .38)
+}
+
+html,
+body {
+    min-height: 100%
+}
+
+body {
+    background: radial-gradient(circle at 12% 8%, rgba(102, 92, 255, .12), transparent 28%), radial-gradient(circle at 88% 18%, rgba(67, 217, 232, .10), transparent 25%), radial-gradient(circle at 72% 88%, rgba(71, 223, 173, .07), transparent 26%), var(--cx-bg) !important;
+    color: var(--cx-text);
+    transition: background .35s ease, color .35s ease
+}
+
+body:before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -2;
+    pointer-events: none;
+    background: radial-gradient(circle at 20% 25%, rgba(130, 115, 255, .10) 0 1px, transparent 2px), radial-gradient(circle at 70% 15%, rgba(67, 217, 232, .12) 0 1px, transparent 2px), radial-gradient(circle at 82% 70%, rgba(255, 255, 255, .14) 0 1px, transparent 2px), radial-gradient(circle at 38% 82%, rgba(130, 115, 255, .10) 0 1px, transparent 2px);
+    background-size: 170px 170px, 230px 230px, 190px 190px, 260px 260px;
+    opacity: .8
+}
+
+body:after {
+    content: "";
+    position: fixed;
+    width: 700px;
+    height: 700px;
+    left: -300px;
+    top: 25%;
+    border: 1px solid var(--cx-line);
+    border-radius: 50%;
+    transform: rotate(-18deg);
+    z-index: -1;
+    pointer-events: none;
+    box-shadow: 0 0 100px rgba(102, 92, 255, .05)
+}
+
+.top {
+    background: color-mix(in srgb, var(--cx-surface-solid) 78%, transparent) !important;
+    border-bottom: 1px solid var(--cx-line) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    position: sticky !important;
+    top: 0;
+    z-index: 80 !important
+}
+
+.top-inner,
+.app-shell {
+    max-width: 1400px !important
+}
+
+.panel {
+    background: var(--cx-surface) !important;
+    border: 1px solid var(--cx-line) !important;
+    box-shadow: var(--cx-shadow) !important;
+    border-radius: var(--cx-radius) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease
+}
+
+.panel:hover {
+    border-color: rgba(102, 92, 255, .25) !important;
+    box-shadow: 0 22px 65px rgba(35, 29, 105, .13) !important
+}
+
+.hero h1 {
+    color: var(--cx-text) !important;
+    letter-spacing: -1.8px
+}
+
+.hero p,
+.panel-head,
+.pomo-task-label,
+.pomo-sessions {
+    color: var(--cx-muted)
+}
+
+textarea,
+input,
+select {
+    background: var(--cx-surface-solid) !important;
+    color: var(--cx-text) !important;
+    border-color: var(--cx-line) !important
+}
+
+textarea::placeholder,
+input::placeholder {
+    color: var(--cx-muted) !important
+}
+
+.icon-btn.send,
+.pomo-btn.start,
+#sendBtn {
+    background: linear-gradient(135deg, var(--cx-primary), var(--cx-primary-2)) !important;
+    box-shadow: 0 10px 28px var(--cx-glow) !important
+}
+
+.ghost-btn,
+.chip-example,
+.t-btn {
+    background: var(--cx-surface-2) !important;
+    color: var(--cx-text) !important;
+    border-color: var(--cx-line) !important
+}
+
+.task-card,
+.mission-card,
+.chest-card,
+.pomo-box,
+.alarm-list-item,
+.preview-card,
+.stat-box {
+    background: color-mix(in srgb, var(--cx-surface-solid) 82%, var(--cx-surface-2)) !important;
+    border-color: var(--cx-line) !important;
+    color: var(--cx-text)
+}
+
+.t-title,
+.t-top,
+.m-text,
+.m-label,
+.chest-txt,
+.stat-box b,
+.stat-box span {
+    color: var(--cx-text) !important
+}
+
+.hour-row.now .h-label {
+    color: var(--cx-primary) !important
+}
+
+.pomo-ring {
+    box-shadow: 0 0 0 8px var(--cx-glow), 0 0 55px var(--cx-glow)
+}
+
+#chronovaSidebar {
+    position: fixed;
+    left: 18px;
+    top: 92px;
+    bottom: 18px;
+    width: var(--cx-sidebar);
+    padding: 16px;
+    border: 1px solid var(--cx-line);
+    border-radius: 26px;
+    background: var(--cx-surface);
+    box-shadow: var(--cx-shadow);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+.cx-side-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 8px 18px
+}
+
+.cx-side-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    background: linear-gradient(135deg, #5d55ff, #9a8cff);
+    box-shadow: 0 8px 25px rgba(102, 92, 255, .30);
+    position: relative;
+    overflow: hidden
+}
+
+.cx-side-logo:after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid rgba(255, 255, 255, .7);
+    border-radius: 50%;
+    top: 4px;
+    right: 4px
+}
+
+.cx-side-brand strong {
+    display: block;
+    color: var(--cx-text);
+    font-size: 15px;
+    letter-spacing: .8px
+}
+
+.cx-side-brand small {
+    display: block;
+    color: var(--cx-muted);
+    font-size: 10px;
+    margin-top: 2px
+}
+
+.cx-nav-label {
+    padding: 6px 10px;
+    color: var(--cx-muted);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px
+}
+
+.cx-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px
+}
+
+.cx-nav button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 12px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    background: transparent;
+    color: var(--cx-muted);
+    cursor: pointer;
+    text-align: left;
+    font: 600 13px Inter, sans-serif;
+    transition: .2s ease
+}
+
+.cx-nav button:hover {
+    background: var(--cx-surface-2);
+    color: var(--cx-text)
+}
+
+.cx-nav button.active {
+    color: var(--cx-primary);
+    background: rgba(102, 92, 255, .10);
+    border-color: rgba(102, 92, 255, .12)
+}
+
+.cx-nav-icon {
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--cx-surface-2);
+    font-size: 13px
+}
+
+body.cx-sidebar-on .app-shell,
+body.cx-sidebar-on .top-inner {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 1400px !important;
+}
+
+body.cx-sidebar-on .top-inner {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+#chronovaMobileNav {
+    display: none
+}
+
+@media(max-width:900px) {
+    #chronovaSidebar {
+        display: none
+    }
+
+    body.cx-sidebar-on .app-shell,
+    body.cx-sidebar-on .top-inner {
+        margin-left: 0;
+        margin-right: 0;
+        max-width: none !important
+    }
+
+    #chronovaMobileNav {
+        display: flex;
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        padding: 8px;
+        gap: 5px;
+        background: var(--cx-surface);
+        border: 1px solid var(--cx-line);
+        border-radius: 20px;
+        box-shadow: 0 15px 45px rgba(20, 18, 70, .18);
+        backdrop-filter: blur(20px);
+        z-index: 100
+    }
+
+    #chronovaMobileNav button {
+        flex: 1;
+        border: 0;
+        border-radius: 13px;
+        padding: 9px 4px;
+        background: transparent;
+        color: var(--cx-muted);
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer
+    }
+
+    #chronovaMobileNav button.active {
+        color: var(--cx-primary);
+        background: rgba(102, 92, 255, .10)
+    }
+
+    body {
+        padding-bottom: 82px
+    }
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 30px !important
+    }
+
+    .panel {
+        border-radius: 18px !important
+    }
+}
+
+button,
+a,
+input,
+textarea {
+    -webkit-tap-highlight-color: transparent
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+[hidden] {
+    display: none !important
+}
+
+/* =========================================================
+   CHRONOVA — AUTO HIDE SIDEBAR
+   Sidebar muncul saat cursor mendekati sisi kiri
+   ========================================================= */
+
+#chronovaSidebar {
+    position: fixed !important;
+    top: 90px !important;
+    left: 0 !important;
+
+    width: 250px !important;
+    max-width: 250px !important;
+
+    /* Hanya sisakan sedikit bagian sidebar */
+    transform: translateX(calc(-100% + 18px)) !important;
+
+    transition:
+        transform 0.28s cubic-bezier(.4, 0, .2, 1),
+        box-shadow 0.28s ease !important;
+
+    z-index: 9999 !important;
+
+    /* Jangan mengganggu halaman saat tersembunyi */
+    pointer-events: auto !important;
+}
+
+/* =========================================
+   SAAT KURSOR MENDEKATI / MENYENTUH SIDEBAR
+   ========================================= */
+
+#chronovaSidebar:hover {
+    transform: translateX(0) !important;
+
+    box-shadow:
+        8px 0 30px rgba(70, 60, 160, 0.15) !important;
+}
+
+
+/* =========================================
+   GARIS TRIGGER DI TEPI KIRI
+   ========================================= */
+
+#chronovaSidebar::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 18px;
+    height: 100%;
+
+    background: transparent;
+
+    pointer-events: auto;
+}
+
+
+/* =========================================
+   SIDEBAR CONTENT
+   ========================================= */
+
+#chronovaSidebar>* {
+    transition: opacity 0.18s ease;
+}
+
+
+/* =========================================
+   MOBILE
+   Jangan pakai auto-hover di HP
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    #chronovaSidebar {
+        transform: translateX(0) !important;
+        width: min(280px, 85vw) !important;
+        max-width: min(280px, 85vw) !important;
+    }
+
+    #chronovaSidebar:hover {
+        transform: translateX(0) !important;
+    }
+}
+
+
+
+/* =========================================================
+   CHRONOVA SETTINGS
+   ========================================================= */
+
+.cx-settings-overlay,
+.cx-login-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 18, 55, .40);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    transition: opacity .18s ease;
+}
+
+.cx-settings-overlay.show,
+.cx-login-overlay.show {
+    opacity: 1;
+}
+
+.cx-settings-overlay[hidden],
+.cx-login-overlay[hidden] {
+    display: none !important;
+}
+
+.cx-settings-box {
+    position: relative;
+    width: min(700px, 100%);
+    max-height: min(780px, 90vh);
+    overflow-y: auto;
+    padding: 28px;
+    border: 1px solid var(--cx-line);
+    border-radius: 28px;
+    background: var(--cx-surface-solid);
+    color: var(--cx-text);
+    box-shadow: 0 30px 100px rgba(30, 25, 100, .25);
+    transform: translateY(12px) scale(.98);
+    transition: transform .18s ease;
+}
+
+.cx-settings-overlay.show .cx-settings-box,
+.cx-login-overlay.show .cx-login-box {
+    transform: translateY(0) scale(1);
+}
+
+.cx-settings-box::-webkit-scrollbar {
+    width: 7px;
+}
+
+.cx-settings-box::-webkit-scrollbar-thumb {
+    background: rgba(102, 92, 255, .35);
+    border-radius: 999px;
+}
+
+.cx-settings-close,
+.cx-login-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--cx-surface-2);
+    color: var(--cx-muted);
+    cursor: pointer;
+    font-size: 15px;
+    z-index: 2;
+}
+
+.cx-settings-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--cx-line);
+}
+
+.cx-settings-logo {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--cx-primary), var(--cx-primary-2));
+    box-shadow: 0 10px 28px var(--cx-glow);
+    font-size: 21px;
+}
+
+.cx-settings-header h2 {
+    margin: 0;
+    font: 700 24px Poppins, sans-serif;
+}
+
+.cx-settings-header p {
+    margin: 4px 0 0;
+    color: var(--cx-muted);
+    font-size: 12px;
+}
+
+.cx-settings-section {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--cx-line);
+}
+
+.cx-settings-section:last-child {
+    border-bottom: 0;
+}
+
+.cx-settings-section-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 12px;
+}
+
+.cx-settings-section-title > span {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--cx-surface-2);
+    font-size: 16px;
+}
+
+.cx-settings-section-title strong {
+    display: block;
+    font-size: 13px;
+}
+
+.cx-settings-section-title small {
+    display: block;
+    margin-top: 2px;
+    color: var(--cx-muted);
+    font-size: 10px;
+}
+
+.cx-settings-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--cx-line);
+    border-radius: 15px;
+    background: var(--cx-surface-2);
+}
+
+.cx-setting-info {
+    min-width: 0;
+}
+
+.cx-setting-info strong {
+    display: block;
+    font-size: 12px;
+}
+
+.cx-setting-info small {
+    display: block;
+    margin-top: 4px;
+    color: var(--cx-muted);
+    font-size: 10px;
+}
+
+.cx-setting-action {
+    flex-shrink: 0;
+    padding: 8px 13px;
+    border: 1px solid var(--cx-line);
+    border-radius: 10px;
+    background: var(--cx-surface-solid);
+    color: var(--cx-text);
+    font: 700 11px Inter, sans-serif;
+    cursor: pointer;
+}
+
+.cx-setting-action.primary {
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--cx-primary), var(--cx-primary-2));
+    box-shadow: 0 6px 18px var(--cx-glow);
+}
+
+.cx-setting-action.danger {
+    color: #d44b63;
+    border-color: rgba(212, 75, 99, .18);
+    background: rgba(212, 75, 99, .06);
+}
+
+.danger-card {
+    border-color: rgba(212, 75, 99, .12);
+}
+
+.cx-setting-select {
+    flex-shrink: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--cx-line);
+    border-radius: 10px;
+    background: var(--cx-surface-solid);
+    color: var(--cx-text);
+    font-size: 11px;
+    outline: none;
+}
+
+.cx-switch {
+    position: relative;
+    width: 42px;
+    height: 23px;
+    flex-shrink: 0;
+}
+
+.cx-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.cx-switch span {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    border-radius: 999px;
+    background: #d5d6e5;
+    transition: .2s ease;
+}
+
+.cx-switch span::before {
+    content: "";
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,.15);
+    transition: .2s ease;
+}
+
+.cx-switch input:checked + span {
+    background: var(--cx-primary);
+}
+
+.cx-switch input:checked + span::before {
+    transform: translateX(19px);
+}
+
+.cx-settings-about {
+    text-align: center;
+    padding: 8px;
+}
+
+.cx-settings-about strong {
+    display: block;
+    color: var(--cx-primary);
+    font-size: 13px;
+    letter-spacing: 1.2px;
+}
+
+.cx-settings-about span {
+    display: block;
+    margin-top: 4px;
+    color: var(--cx-muted);
+    font-size: 11px;
+}
+
+.cx-settings-about small {
+    display: block;
+    margin-top: 7px;
+    color: var(--cx-muted);
+    opacity: .7;
+    font-size: 9px;
+}
+
+/* =========================================================
+   CHRONOVA LOGIN
+   ========================================================= */
+
+.cx-login-box {
+    position: relative;
+    width: min(420px, 100%);
+    padding: 30px;
+    border: 1px solid var(--cx-line);
+    border-radius: 25px;
+    background: var(--cx-surface-solid);
+    color: var(--cx-text);
+    box-shadow: 0 30px 100px rgba(30, 25, 100, .25);
+    transform: translateY(12px) scale(.98);
+    transition: transform .18s ease;
+}
+
+.cx-login-logo {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 14px;
+    border-radius: 17px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--cx-primary), var(--cx-primary-2));
+    box-shadow: 0 10px 28px var(--cx-glow);
+    font-size: 23px;
+}
+
+.cx-login-box h2 {
+    margin: 0;
+    text-align: center;
+    font-size: 23px;
+}
+
+.cx-login-box > p {
+    margin: 7px 0 22px;
+    color: var(--cx-muted);
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.cx-login-field {
+    display: block;
+    margin-bottom: 13px;
+}
+
+.cx-login-field span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.cx-login-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    border: 1px solid var(--cx-line);
+    border-radius: 12px;
+    outline: none;
+    background: var(--cx-surface-2) !important;
+    color: var(--cx-text) !important;
+}
+
+.cx-login-submit {
+    width: 100%;
+    margin-top: 7px;
+    padding: 12px;
+    border: 0;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--cx-primary), var(--cx-primary-2));
+    box-shadow: 0 10px 25px var(--cx-glow);
+    cursor: pointer;
+    font: 700 12px Inter, sans-serif;
+}
+
+.cx-login-note {
+    margin: 14px 0 0 !important;
+    font-size: 9px !important;
+    opacity: .7;
+}
+
+@media (max-width: 700px) {
+    .cx-settings-overlay,
+    .cx-login-overlay {
+        padding: 12px;
+    }
+
+    .cx-settings-box {
+        padding: 20px;
+        max-height: 92vh;
+        border-radius: 22px;
+    }
+
+    .cx-login-box {
+        padding: 24px;
+        border-radius: 20px;
+    }
+
+    .cx-settings-card {
+        align-items: flex-start;
+    }
+}
+
+
+/* =========================================================
+   CHRONOVA — NOVA SPACE WELCOME ENTRANCE
+   Tambahan saja — style UI lama tidak diubah.
+   ========================================================= */
+
+body.cx-welcome-active {
+    overflow: hidden !important;
+}
+
+#chronovaWelcome {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #fff;
+
+    background:
+        radial-gradient(
+            circle at 50% 42%,
+            rgba(100, 82, 255, .20),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 78% 22%,
+            rgba(83, 132, 255, .12),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 15% 75%,
+            rgba(152, 75, 255, .10),
+            transparent 30%
+        ),
+        #050817;
+
+    opacity: 1;
+    visibility: visible;
+    transition:
+        opacity .65s ease,
+        visibility .65s ease;
+}
+
+#chronovaWelcome.cx-welcome-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.cx-welcome-space {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.cx-welcome-stars {
+    position: absolute;
+    inset: -15%;
+
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.85) 0 1px, transparent 1.6px),
+        radial-gradient(circle, rgba(157,169,255,.72) 0 1px, transparent 1.7px),
+        radial-gradient(circle, rgba(255,255,255,.45) 0 1px, transparent 1.8px);
+
+    background-size:
+        130px 130px,
+        210px 210px,
+        290px 290px;
+
+    background-position:
+        20px 30px,
+        70px 10px,
+        0 80px;
+
+    opacity: .72;
+    animation: cxWelcomeStarDrift 42s linear infinite;
+}
+
+@keyframes cxWelcomeStarDrift {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    to {
+        transform: translate3d(-45px, -90px, 0) scale(1.02);
+    }
+}
+
+.cx-welcome-nebula {
+    position: absolute;
+
+    width: 70vw;
+    height: 45vw;
+
+    border-radius: 50%;
+
+    filter: blur(45px);
+    pointer-events: none;
+}
+
+.cx-welcome-nebula-a {
+    left: 22%;
+    top: 8%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(93,76,255,.24),
+            rgba(72,59,205,.08) 42%,
+            transparent 72%
+        );
+
+    transform: rotate(-18deg);
+}
+
+.cx-welcome-nebula-b {
+    right: -15%;
+    bottom: -15%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(116,67,255,.18),
+            transparent 68%
+        );
+
+    transform: rotate(22deg);
+}
+
+.cx-welcome-planet {
+    position: absolute;
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    box-shadow:
+        inset -25px -30px 45px rgba(0,0,0,.65),
+        0 0 60px rgba(100,90,255,.12);
+}
+
+.cx-welcome-planet-a {
+    width: 180px;
+    height: 180px;
+
+    left: -55px;
+    top: 16%;
+
+    background:
+        radial-gradient(
+            circle at 33% 28%,
+            #7f82c1,
+            #30325e 50%,
+            #090b20
+        );
+}
+
+.cx-welcome-planet-b {
+    width: 82px;
+    height: 82px;
+
+    right: 8%;
+    top: 13%;
+
+    background:
+        radial-gradient(
+            circle at 34% 28%,
+            #a1a5df,
+            #343760 55%,
+            #090b1d
+        );
+}
+
+.cx-welcome-planet-c {
+    width: 300px;
+    height: 300px;
+
+    right: -145px;
+    bottom: -135px;
+
+    background:
+        radial-gradient(
+            circle at 30% 28%,
+            #5c6097,
+            #1e214a 56%,
+            #070918
+        );
+}
+
+.cx-welcome-planet-a::after {
+    content: "";
+
+    position: absolute;
+
+    width: 270px;
+    height: 72px;
+
+    left: -45px;
+    top: 53px;
+
+    border:
+        2px solid rgba(150,145,255,.30);
+
+    border-radius: 50%;
+
+    transform: rotate(-17deg);
+}
+
+.cx-welcome-orbit {
+    position: absolute;
+
+    left: 50%;
+    top: 49%;
+
+    border:
+        1px solid rgba(141,132,255,.10);
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%) rotate(-17deg);
+
+    pointer-events: none;
+}
+
+.cx-welcome-orbit-a {
+    width: 780px;
+    height: 250px;
+}
+
+.cx-welcome-orbit-b {
+    width: 1000px;
+    height: 340px;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(22deg);
+}
+
+
+/* brand */
+
+.cx-welcome-brand {
+    position: absolute;
+
+    left: 38px;
+    top: 30px;
+
+    z-index: 30;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.cx-welcome-brand-mark {
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #655bff,
+            #9c7cff
+        );
+
+    box-shadow:
+        0 0 35px rgba(100,88,255,.42);
+
+    font-size: 21px;
+}
+
+.cx-welcome-brand strong {
+    display: block;
+
+    font:
+        800 16px Poppins, sans-serif;
+
+    letter-spacing: 1.4px;
+}
+
+.cx-welcome-brand small {
+    display: block;
+
+    margin-top: 2px;
+
+    color:
+        rgba(255,255,255,.48);
+
+    font:
+        500 8px Inter, sans-serif;
+
+    letter-spacing: 1.25px;
+}
+
+
+/* left copy */
+
+.cx-welcome-copy {
+    position: absolute;
+
+    left: 6%;
+    top: 50%;
+
+    width: min(390px, 35vw);
+
+    transform:
+        translateY(-53%);
+
+    z-index: 20;
+}
+
+.cx-welcome-kicker {
+    display: inline-flex;
+
+    padding: 7px 11px;
+
+    border:
+        1px solid rgba(148,137,255,.27);
+
+    border-radius: 999px;
+
+    color: #aaa0ff;
+
+    background:
+        rgba(83,71,180,.10);
+
+    font:
+        600 8px Inter, sans-serif;
+
+    letter-spacing: 2px;
+}
+
+.cx-welcome-copy h1 {
+    margin: 17px 0 0;
+
+    font:
+        800 clamp(52px, 6vw, 86px)
+        Poppins, sans-serif;
+
+    line-height: .91;
+    letter-spacing: -4px;
+
+    color: #f8f8ff;
+}
+
+.cx-welcome-copy h1 span {
+    color: #897cff;
+
+    text-shadow:
+        0 0 30px rgba(122,106,255,.28);
+}
+
+.cx-welcome-lead {
+    margin:
+        18px 0 9px;
+
+    color:
+        rgba(255,255,255,.88);
+
+    font:
+        600 19px Poppins, sans-serif;
+}
+
+.cx-welcome-description {
+    margin: 0;
+
+    max-width: 350px;
+
+    color:
+        rgba(214,218,242,.62);
+
+    font:
+        400 12px Inter, sans-serif;
+
+    line-height: 1.8;
+}
+
+.cx-welcome-accent-line {
+    width: 75px;
+    height: 2px;
+
+    margin-top: 23px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #7c70ff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 18px rgba(116,104,255,.7);
+}
+
+
+/* robot */
+
+.cx-welcome-robot-stage {
+    position: absolute;
+
+    left: 50%;
+    top: 46%;
+
+    width:
+        clamp(370px, 42vw, 610px);
+
+    height:
+        clamp(470px, 67vh, 690px);
+
+    transform:
+        translate(-50%, -50%);
+
+    z-index: 10;
+
+    pointer-events: none;
+}
+
+.cx-welcome-robot-glow {
+    position: absolute;
+
+    left: 50%;
+    bottom: 1%;
+
+    width: 78%;
+    height: 36%;
+
+    transform:
+        translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(105,91,255,.46),
+            rgba(72,62,210,.12) 45%,
+            transparent 72%
+        );
+
+    filter: blur(24px);
+}
+
+.cx-welcome-robot {
+    position: absolute;
+
+    left: 50%;
+    bottom: 3%;
+
+    /* Desktop: keep Nova tall and proportionate instead of overly wide. */
+    width: clamp(285px, 30vw, 390px);
+    height: 86%;
+
+    transform:
+        translateX(-50%);
+}
+
+/* Keep the silhouette narrow on large screens; the robot should read as a
+   character, not a wide dashboard illustration. */
+@media (min-width: 1101px) {
+    .cx-welcome-robot {
+        width: clamp(285px, 28vw, 370px);
+    }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+    .cx-welcome-robot {
+        width: min(330px, 58%);
+    }
+}
+
+.cx-robot-antenna {
+    position: absolute;
+
+    left: 50%;
+    top: -1%;
+
+    width: 3px;
+    height: 38px;
+
+    transform:
+        translateX(-50%);
+
+    background:
+        linear-gradient(
+            #aeb8ef,
+            rgba(119,112,255,.15)
+        );
+
+    z-index: 5;
+}
+
+.cx-robot-antenna span {
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+
+    left: 50%;
+    top: -7px;
+
+    transform:
+        translateX(-50%);
+
+    border-radius: 50%;
+
+    background: #8c7cff;
+
+    box-shadow:
+        0 0 20px #7b6fff,
+        0 0 45px rgba(112,99,255,.75);
+
+    animation:
+        cxRobotPulse 2s ease-in-out infinite;
+}
+
+@keyframes cxRobotPulse {
+    0%, 100% {
+        opacity: .65;
+        transform: translateX(-50%) scale(.85);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.15);
+    }
+}
+
+
+/* head */
+
+.cx-robot-head {
+    position: absolute;
+
+    left: 50%;
+    top: 4%;
+
+    width: 48%;
+    aspect-ratio: 1.02;
+
+    transform:
+        translateX(-50%);
+
+    transform-style: preserve-3d;
+
+    border-radius:
+        44% 44% 47% 47%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f0f3ff 0%,
+            #b2b9d8 37%,
+            #555d7e 69%,
+            #171c35 100%
+        );
+
+    border:
+        1px solid rgba(255,255,255,.22);
+
+    box-shadow:
+        inset 10px 10px 25px rgba(255,255,255,.28),
+        inset -18px -20px 35px rgba(0,0,0,.46),
+        0 18px 55px rgba(0,0,0,.25),
+        0 0 55px rgba(93,83,255,.20);
+
+    transition:
+        transform .12s ease-out;
+}
+
+.cx-robot-head::after {
+    content: "";
+
+    position: absolute;
+    inset: 7%;
+
+    border:
+        1px solid rgba(255,255,255,.16);
+
+    border-radius: 43%;
+}
+
+.cx-robot-ear {
+    position: absolute;
+
+    top: 37%;
+
+    width: 13%;
+    height: 27%;
+
+    border-radius: 40%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #aab2d1,
+            #353b5b
+        );
+
+    box-shadow:
+        inset 3px 3px 8px rgba(255,255,255,.18);
+}
+
+.cx-robot-ear-left {
+    left: -9%;
+}
+
+.cx-robot-ear-right {
+    right: -9%;
+}
+
+.cx-robot-face {
+    position: absolute;
+
+    left: 50%;
+    top: 22%;
+
+    width: 74%;
+    height: 56%;
+
+    transform:
+        translateX(-50%);
+
+    border-radius: 40%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #a8afd0,
+            #424a6c
+        );
+
+    box-shadow:
+        inset 0 6px 15px rgba(255,255,255,.13),
+        inset 0 -10px 20px rgba(0,0,0,.30);
+}
+
+.cx-robot-visor {
+    position: absolute;
+
+    left: 50%;
+    top: 16%;
+
+    width: 78%;
+    height: 68%;
+
+    transform:
+        translateX(-50%);
+
+    border-radius: 43%;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            #16234a 0%,
+            #070d20 68%,
+            #02040d 100%
+        );
+
+    border:
+        2px solid rgba(125,142,255,.48);
+
+    box-shadow:
+        inset 0 0 28px rgba(82,102,255,.27),
+        0 0 24px rgba(82,94,255,.25);
+
+    overflow: hidden;
+}
+
+.cx-robot-visor::after {
+    content: "";
+
+    position: absolute;
+
+    left: -15%;
+    top: 20%;
+
+    width: 130%;
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(135,154,255,.55),
+            transparent
+        );
+
+    box-shadow:
+        0 0 16px rgba(112,132,255,.45);
+
+    animation:
+        cxRobotScan 3.4s ease-in-out infinite;
+}
+
+@keyframes cxRobotScan {
+    0%, 100% {
+        transform: translateY(-16px);
+        opacity: .3;
+    }
+
+    50% {
+        transform: translateY(90px);
+        opacity: .8;
+    }
+}
+
+.cx-robot-eye {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 64px;
+    height: 64px;
+
+    transform:
+        translate(-50%, -50%);
+
+    display: grid;
+    place-items: center;
+
+    border:
+        1px solid rgba(133,151,255,.42);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 28px rgba(93,112,255,.48),
+        inset 0 0 20px rgba(87,105,255,.20);
+
+    transition:
+        transform .12s ease-out;
+}
+
+.cx-robot-eye::before {
+    content: "✦";
+
+    color: #c1c9ff;
+
+    font-size: 26px;
+
+    text-shadow:
+        0 0 18px #7d91ff;
+}
+
+.cx-robot-eye span {
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #8ea1ff;
+
+    box-shadow:
+        0 0 18px #8296ff;
+}
+
+
+/* body */
+
+.cx-robot-neck {
+    position: absolute;
+
+    left: 50%;
+    top: 29%;
+
+    width: 14%;
+    height: 11%;
+
+    transform:
+        translateX(-50%);
+
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #262c48,
+            #7b84a7,
+            #222844
+        );
+}
+
+.cx-robot-body {
+    position: absolute;
+
+    left: 50%;
+    bottom: 0;
+
+    width: 80%;
+    height: 66%;
+
+    transform:
+        translateX(-50%);
+
+    border-radius:
+        28% 28% 15% 15%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #dce2f9 0%,
+            #969fbe 35%,
+            #4b536f 63%,
+            #151a31 100%
+        );
+
+    box-shadow:
+        inset 12px 10px 28px rgba(255,255,255,.18),
+        inset -20px -25px 40px rgba(0,0,0,.48),
+        0 20px 50px rgba(0,0,0,.28);
+}
+
+.cx-robot-shoulder {
+    position: absolute;
+
+    top: 12%;
+
+    width: 30%;
+    height: 45%;
+
+    border-radius: 45%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #bdc6e2,
+            #4b536f 62%,
+            #14192e
+        );
+
+    box-shadow:
+        inset 5px 5px 15px rgba(255,255,255,.15);
+}
+
+.cx-robot-shoulder.left {
+    left: -20%;
+    transform: rotate(10deg);
+}
+
+.cx-robot-shoulder.right {
+    right: -20%;
+    transform: rotate(-10deg);
+}
+
+.cx-robot-chest {
+    position: absolute;
+
+    left: 50%;
+    top: 16%;
+
+    width: 48%;
+    height: 57%;
+
+    transform:
+        translateX(-50%);
+
+    border-radius:
+        24px 24px 32px 32px;
+
+    border:
+        1px solid rgba(255,255,255,.17);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(223,229,250,.90),
+            rgba(87,96,126,.90)
+        );
+
+    box-shadow:
+        inset 6px 6px 16px rgba(255,255,255,.15),
+        inset -8px -12px 22px rgba(0,0,0,.24);
+}
+
+.cx-robot-chest-core {
+    position: absolute;
+
+    left: 50%;
+    top: 36%;
+
+    width: 54px;
+    height: 54px;
+
+    transform:
+        translateX(-50%);
+
+    display: grid;
+    place-items: center;
+
+    border:
+        1px solid rgba(112,130,255,.55);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #5e70ff,
+            #202b68 58%,
+            #11152b
+        );
+
+    box-shadow:
+        0 0 25px rgba(91,106,255,.55);
+}
+
+.cx-robot-chest-core span {
+    color: #d6dbff;
+    font-size: 22px;
+
+    text-shadow:
+        0 0 15px #92a0ff;
+}
+
+.cx-robot-chest-label {
+    position: absolute;
+
+    left: 50%;
+    bottom: 17%;
+
+    transform:
+        translateX(-50%);
+
+    color:
+        rgba(22,28,55,.72);
+
+    font:
+        800 7px Inter, sans-serif;
+
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+}
+
+.cx-robot-arm {
+    position: absolute;
+
+    top: 29%;
+
+    width: 16%;
+    height: 57%;
+
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #b8c0dc,
+            #505875 55%,
+            #171c32
+        );
+
+    box-shadow:
+        inset 4px 5px 13px rgba(255,255,255,.13);
+}
+
+.cx-robot-arm.left {
+    left: -11%;
+    transform: rotate(8deg);
+}
+
+.cx-robot-arm.right {
+    right: -11%;
+    transform: rotate(-8deg);
+}
+
+.cx-robot-hand {
+    position: absolute;
+
+    left: 50%;
+    bottom: -9%;
+
+    width: 130%;
+    height: 18%;
+
+    transform:
+        translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #aeb7d4,
+            #353b58
+        );
+}
+
+.cx-welcome-robot-caption {
+    position: absolute;
+
+    left: 50%;
+    bottom: -1%;
+
+    transform:
+        translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color:
+        rgba(183,190,228,.56);
+
+    font:
+        700 8px Inter, sans-serif;
+
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+}
+
+/* action panel */
+
+.cx-welcome-actions {
+    position: absolute;
+
+    left: 50%;
+    bottom: 5.5%;
+
+    width:
+        min(720px, 84vw);
+
+    transform:
+        translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+
+    padding:
+        15px 16px 15px 20px;
+
+    border:
+        1px solid rgba(150,144,255,.22);
+
+    border-radius: 20px;
+
+    background:
+        rgba(10,14,36,.60);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.34);
+
+    backdrop-filter:
+        blur(22px);
+
+    -webkit-backdrop-filter:
+        blur(22px);
+
+    z-index: 40;
+}
+
+.cx-welcome-actions-copy span {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color:
+        #9186ff;
+
+    font:
+        700 8px Inter, sans-serif;
+
+    letter-spacing: 2px;
+}
+
+.cx-welcome-actions-copy strong {
+    color:
+        rgba(255,255,255,.88);
+
+    font:
+        600 12px Inter, sans-serif;
+}
+
+.cx-welcome-action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.cx-welcome-btn {
+    min-width: 165px;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 10px 13px;
+
+    border-radius: 13px;
+
+    cursor: pointer;
+
+    color: #fff;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        border-color .2s ease,
+        background .2s ease;
+
+    font-family: Inter, sans-serif;
+}
+
+.cx-welcome-btn:hover {
+    transform:
+        translateY(-2px);
+}
+
+.cx-welcome-btn-primary {
+    border:
+        1px solid rgba(169,161,255,.45);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(101,89,255,.92),
+            rgba(73,63,178,.88)
+        );
+
+    box-shadow:
+        0 12px 28px rgba(82,72,230,.22);
+}
+
+.cx-welcome-btn-guest {
+    border:
+        1px solid rgba(145,145,190,.20);
+
+    background:
+        rgba(255,255,255,.045);
+}
+
+.cx-welcome-btn-guest:hover {
+    border-color:
+        rgba(147,137,255,.40);
+
+    background:
+        rgba(102,92,255,.12);
+}
+
+.cx-welcome-btn-icon {
+    width: 27px;
+    height: 27px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 9px;
+
+    background:
+        rgba(255,255,255,.10);
+
+    font-size: 13px;
+}
+
+.cx-welcome-btn strong {
+    display: block;
+
+    text-align: left;
+
+    font-size: 11px;
+}
+
+.cx-welcome-btn small {
+    display: block;
+
+    margin-top: 2px;
+
+    color:
+        rgba(255,255,255,.54);
+
+    text-align: left;
+
+    font-size: 8px;
+}
+
+
+/* footer */
+
+.cx-welcome-footer {
+    position: absolute;
+
+    left: 38px;
+    right: 38px;
+    bottom: 20px;
+
+    display: flex;
+    justify-content: space-between;
+
+    color:
+        rgba(255,255,255,.30);
+
+    font:
+        500 8px Inter, sans-serif;
+
+    letter-spacing: .5px;
+
+    z-index: 30;
+}
+
+
+/* responsive */
+
+@media (max-width: 1000px) {
+    .cx-welcome-copy {
+        left: 4%;
+        width: 310px;
+    }
+
+    .cx-welcome-copy h1 {
+        font-size: 56px;
+    }
+
+    .cx-welcome-robot-stage {
+        left: 58%;
+        width: 500px;
+        height: 570px;
+    }
+
+    .cx-welcome-actions {
+        width: 90vw;
+    }
+}
+
+@media (max-width: 760px) {
+    #chronovaWelcome {
+        align-items: flex-start;
+    }
+
+    .cx-welcome-copy {
+        left: 50%;
+        top: 12%;
+        width: 88%;
+        text-align: center;
+        transform: translateX(-50%);
+    }
+
+    .cx-welcome-copy h1 {
+        font-size: 48px;
+        letter-spacing: -2px;
+    }
+
+    .cx-welcome-lead {
+        font-size: 16px;
+    }
+
+    .cx-welcome-description {
+        margin-inline: auto;
+        max-width: 430px;
+        font-size: 10px;
+    }
+
+    .cx-welcome-accent-line {
+        margin-inline: auto;
+    }
+
+    .cx-welcome-robot-stage {
+        left: 50%;
+        top: 52%;
+        width: 360px;
+        height: 430px;
+    }
+
+    .cx-welcome-actions {
+        bottom: 4%;
+        width: 91vw;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 10px;
+
+        padding: 12px;
+    }
+
+    .cx-welcome-actions-copy {
+        text-align: center;
+    }
+
+    .cx-welcome-action-buttons {
+        width: 100%;
+    }
+
+    .cx-welcome-btn {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .cx-welcome-footer {
+        display: none;
+    }
+
+    .cx-welcome-planet-a {
+        width: 120px;
+        height: 120px;
+        left: -55px;
+    }
+
+    .cx-welcome-planet-c {
+        width: 190px;
+        height: 190px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cx-welcome-brand {
+        left: 18px;
+        top: 18px;
+    }
+
+    .cx-welcome-brand-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+    }
+
+    .cx-welcome-brand strong {
+        font-size: 13px;
+    }
+
+    .cx-welcome-copy {
+        top: 13%;
+    }
+
+    .cx-welcome-copy h1 {
+        font-size: 39px;
+    }
+
+    .cx-welcome-lead {
+        margin-top: 12px;
+        font-size: 14px;
+    }
+
+    .cx-welcome-description {
+        line-height: 1.55;
+    }
+
+    .cx-welcome-robot-stage {
+        top: 49%;
+        width: 300px;
+        height: 350px;
+    }
+
+    .cx-welcome-robot {
+        width: 72%;
+    }
+
+    .cx-robot-eye {
+        width: 50px;
+        height: 50px;
+    }
+
+    .cx-robot-chest-core {
+        width: 42px;
+        height: 42px;
+    }
+
+    .cx-welcome-action-buttons {
+        flex-direction: column;
+    }
+
+    .cx-welcome-btn {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   NOVA SPACE — MAIN APPLICATION REDESIGN
+   Visual layer only. Existing application logic stays intact.
+   ========================================================= */
+
+:root {
+    --cx-space-bg: #070a18;
+    --cx-space-surface: rgba(13, 17, 38, .76);
+    --cx-space-surface-2: rgba(23, 28, 58, .72);
+    --cx-space-line: rgba(150, 157, 255, .15);
+    --cx-space-text: #f3f4ff;
+    --cx-space-muted: #9399bd;
+    --cx-space-violet: #8a7cff;
+    --cx-space-blue: #6d9dff;
+}
+
+html[data-cx-theme="dark"] body,
+body {
+    background:
+        radial-gradient(circle at 74% 10%, rgba(93, 75, 255, .13), transparent 26%),
+        radial-gradient(circle at 12% 80%, rgba(53, 137, 255, .09), transparent 28%),
+        linear-gradient(145deg, #050714 0%, #080b1b 45%, #070914 100%) !important;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.72) 0 1px, transparent 1.4px),
+        radial-gradient(circle, rgba(132,143,255,.45) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255,255,255,.28) 0 1px, transparent 1.6px);
+    background-size: 170px 170px, 250px 250px, 330px 330px;
+    opacity: .30;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 900px;
+    height: 320px;
+    left: -220px;
+    top: 45%;
+    z-index: -4;
+    pointer-events: none;
+    border: 1px solid rgba(130, 120, 255, .07);
+    border-radius: 50%;
+    transform: rotate(-18deg);
+    box-shadow: 0 0 100px rgba(87, 72, 255, .05);
+}
+
+.top {
+    background: rgba(5, 7, 18, .72) !important;
+    border-bottom: 1px solid rgba(150,157,255,.11) !important;
+    box-shadow: 0 10px 35px rgba(0,0,0,.12);
+}
+
+.top-inner,
+.app-shell {
+    max-width: 1420px !important;
+}
+
+.brand {
+    color: #f5f5ff !important;
+}
+
+.brand .mark {
+    box-shadow: 0 0 28px rgba(102,92,255,.28) !important;
+}
+
+.status-cluster > div,
+.status-cluster > button {
+    background: rgba(14,18,41,.72) !important;
+    border-color: rgba(147,151,220,.14) !important;
+    color: #e9eaff !important;
+    box-shadow: none !important;
+}
+
+.hero {
+    position: relative;
+    min-height: 245px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 54px 430px 50px 42px !important;
+    margin-top: 16px;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(148,155,255,.08);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    right: 220px;
+    top: 20px;
+    width: 330px;
+    height: 210px;
+    border: 1px solid rgba(125,119,255,.09);
+    border-radius: 50%;
+    transform: rotate(-17deg);
+    box-shadow: 0 0 80px rgba(96,82,255,.06);
+    pointer-events: none;
+}
+
+.hero h1 {
+    position: relative;
+    z-index: 2;
+    margin: 0 0 10px !important;
+    color: #f6f6ff !important;
+    font-size: clamp(31px, 4vw, 52px) !important;
+    font-weight: 700 !important;
+    letter-spacing: -2.4px !important;
+}
+
+.hero p {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+    color: #8f95b9 !important;
+    font-size: 14px !important;
+    line-height: 1.75;
+}
+
+.grid {
+    position: relative;
+    z-index: 3;
+    gap: 18px !important;
+    margin-top: 0 !important;
+}
+
+.panel {
+    background: linear-gradient(145deg, rgba(16,20,44,.84), rgba(9,12,28,.72)) !important;
+    border: 1px solid rgba(150,157,255,.12) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 20px 70px rgba(0,0,0,.20) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+}
+
+.panel:hover {
+    border-color: rgba(137,126,255,.24) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 26px 80px rgba(0,0,0,.27) !important;
+}
+
+.panel-head h2,
+.t-title,
+.t-top,
+.m-text,
+.m-label,
+.chest-txt,
+.stat-box b,
+.stat-box span {
+    color: #f0f1ff !important;
+}
+
+.panel-head {
+    color: #a4a8c9 !important;
+}
+
+textarea,
+input,
+select,
+.input-wrap {
+    background: rgba(6,9,24,.72) !important;
+    color: #f3f4ff !important;
+    border-color: rgba(141,148,229,.14) !important;
+}
+
+textarea::placeholder,
+input::placeholder {
+    color: #686f96 !important;
+}
+
+.icon-btn.camera {
+    background: rgba(20,24,51,.82) !important;
+    color: #b7bbff !important;
+    border-color: rgba(141,148,229,.14) !important;
+}
+
+.icon-btn.send,
+#sendBtn,
+.pomo-btn.start {
+    background: linear-gradient(135deg, #7669ff, #566fff) !important;
+    box-shadow: 0 10px 30px rgba(91,86,255,.22) !important;
+}
+
+.ghost-btn,
+.chip-example,
+.t-btn {
+    background: rgba(31,36,70,.62) !important;
+    color: #b7bbd8 !important;
+    border-color: rgba(141,148,229,.12) !important;
+}
+
+.task-card,
+.mission-card,
+.chest-card,
+.pomo-box,
+.alarm-list-item,
+.preview-card,
+.stat-box {
+    background: rgba(7,10,25,.52) !important;
+    border-color: rgba(141,148,229,.12) !important;
+}
+
+.cx-side-brand strong,
+.cx-nav-item {
+    color: #e9eaff !important;
+}
+
+#chronovaSidebar {
+    background: rgba(10,14,32,.78) !important;
+    border-color: rgba(145,151,235,.13) !important;
+    box-shadow: 0 24px 70px rgba(0,0,0,.30) !important;
+}
+
+.cx-nav-item:hover,
+.cx-nav-item.active {
+    background: rgba(105,92,255,.13) !important;
+    color: #b8b1ff !important;
+}
+
+.app-foot {
+    color: #60678d !important;
+}
+
+/* ---------------- NOVA CORE IN THE REAL APP ---------------- */
+#cxSpaceCore {
+    position: absolute;
+    right: 30px;
+    top: 12px;
+    width: 300px;
+    height: 230px;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.cx-space-core-glow {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 210px;
+    height: 130px;
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(111,92,255,.24), transparent 68%);
+    filter: blur(16px);
+}
+
+.cx-space-orbit {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    border: 1px solid rgba(130,126,255,.12);
+    border-radius: 50%;
+    transform: translate(-50%,-50%) rotate(-17deg);
+}
+
+.cx-space-orbit-1 { width: 250px; height: 82px; }
+.cx-space-orbit-2 { width: 310px; height: 110px; transform: translate(-50%,-50%) rotate(25deg); }
+
+.cx-space-core-robot {
+    position: absolute;
+    left: 50%;
+    top: 53%;
+    width: 120px;
+    height: 175px;
+    transform: translate(-50%,-50%);
+    filter: drop-shadow(0 18px 25px rgba(0,0,0,.28));
+}
+
+.cx-core-antenna {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 2px;
+    height: 22px;
+    transform: translateX(-50%);
+    background: #7f8be0;
+}
+
+.cx-core-antenna i {
+    position: absolute;
+    top: -5px;
+    left: -4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #72ddbf;
+    box-shadow: 0 0 16px rgba(87,220,184,.9);
+}
+
+.cx-core-head {
+    position: absolute;
+    left: 50%;
+    top: 30px;
+    width: 76px;
+    height: 62px;
+    transform: translate(-50%,-50%);
+    border-radius: 40% 40% 44% 44%;
+    transform-style: preserve-3d;
+    background: linear-gradient(145deg,#dce3fb,#77809e 52%,#252b49);
+    border: 1px solid rgba(255,255,255,.20);
+    box-shadow: inset 6px 6px 12px rgba(255,255,255,.16), inset -10px -10px 18px rgba(0,0,0,.28), 0 0 24px rgba(101,92,255,.16);
+}
+
+.cx-core-visor {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 55px;
+    height: 35px;
+    transform: translate(-50%,-50%);
+    border-radius: 42%;
+    background: #060a19;
+    border: 1px solid rgba(125,143,255,.46);
+    box-shadow: inset 0 0 18px rgba(88,104,255,.24);
+}
+
+.cx-core-eye {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 17px;
+    height: 17px;
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+    background: #91a2ff;
+    box-shadow: 0 0 18px rgba(119,138,255,.85);
+}
+
+.cx-core-neck {
+    position: absolute;
+    left: 50%;
+    top: 62px;
+    width: 17px;
+    height: 18px;
+    transform: translateX(-50%);
+    background: #39415f;
+}
+
+.cx-core-body {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    width: 98px;
+    height: 98px;
+    transform: translateX(-50%);
+    border-radius: 28px 28px 22px 22px;
+    background: linear-gradient(145deg,#c7cfea,#68718e 58%,#252b46);
+    border: 1px solid rgba(255,255,255,.14);
+    box-shadow: inset 7px 7px 16px rgba(255,255,255,.12), inset -12px -12px 20px rgba(0,0,0,.27);
+}
+
+.cx-core-chest {
+    position: absolute;
+    left: 50%;
+    top: 28px;
+    width: 34px;
+    height: 34px;
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle,#6477ff,#1d275d 65%,#11162d);
+    box-shadow: 0 0 18px rgba(101,118,255,.48);
+}
+
+.cx-core-chest span { color:#dbe0ff; font-size:14px; }
+
+.cx-core-arm {
+    position: absolute;
+    top: 25px;
+    width: 17px;
+    height: 62px;
+    border-radius: 20px;
+    background: linear-gradient(145deg,#aeb8d4,#414a68 65%,#1b2037);
+}
+.cx-core-arm-l { left:-12px; transform:rotate(7deg); }
+.cx-core-arm-r { right:-12px; transform:rotate(-7deg); }
+
+.cx-space-core-label {
+    position: absolute;
+    left: 50%;
+    bottom: 1px;
+    transform: translateX(-50%);
+    display:flex;
+    align-items:center;
+    gap:6px;
+    color:#72799d;
+    font:700 8px Inter,sans-serif;
+    letter-spacing:1.8px;
+    white-space:nowrap;
+}
+@media (max-width: 900px) {
+    .hero { padding-right: 40px !important; }
+    #cxSpaceCore { opacity:.42; right:-30px; }
+}
+
+@media (max-width: 650px) {
+    #cxSpaceCore { display:none; }
+    .hero { min-height:180px; padding:36px 20px 32px !important; }
+}
+
+
+/* =========================================================
+   CHRONOVA — FINAL NOVA SPACE DARK-ONLY OVERRIDES
+   One visual language across the entire application.
+   ========================================================= */
+
+html,
+body {
+    background: #050714 !important;
+    color: #eef0ff !important;
+}
+
+body {
+    --bg: #050714;
+    --card: rgba(13, 17, 38, .78);
+    --line: rgba(150, 157, 255, .14);
+    --ink-900: #f2f3ff;
+    --ink-700: #c2c6e3;
+    --ink-500: #969cbd;
+    --ink-300: #727895;
+    --indigo-50: rgba(113, 100, 255, .10);
+    --indigo-100: rgba(129, 140, 248, .16);
+    --indigo-900: #f0f1ff;
+    --amber-50: rgba(245, 158, 11, .10);
+    --mint-50: rgba(16, 185, 129, .10);
+    --rose-50: rgba(244, 63, 94, .10);
+}
+
+/* Remove the old light canvas behind every major application region. */
+.top,
+header.top {
+    background: rgba(5, 7, 18, .80) !important;
+    color: #eef0ff !important;
+    border-color: rgba(150, 157, 255, .12) !important;
+}
+
+.top-inner,
+.app-shell {
+    color: #eef0ff !important;
+}
+
+.brand,
+.hero h1,
+.panel-head h2,
+.level-chip .txt b,
+.t-title,
+.empty-timeline b,
+.chest-card .chest-txt b,
+.pomo-ring .inner .time,
+.preview-card .pf-title {
+    color: #f2f3ff !important;
+}
+
+.hero p,
+.level-chip .txt small,
+.t-meta,
+.empty-timeline,
+.chest-card .chest-txt small,
+.preview-fields label,
+.cx-space-description,
+.cx-space-kicker {
+    color: #969cbd !important;
+}
+
+/* Main cards / panels */
+.panel,
+.level-chip,
+.alarm-header-btn,
+.preview-card,
+.task-card,
+.quest-item,
+.chest-card,
+.input-wrap,
+.microstep-item,
+.badge-pill,
+.pomo-ring .inner,
+.status-cluster > div,
+.status-cluster > button {
+    background: rgba(13, 17, 38, .78) !important;
+    color: #e9ebff !important;
+    border-color: rgba(150, 157, 255, .14) !important;
+    box-shadow: 0 14px 40px rgba(0,0,0,.18) !important;
+}
+
+.task-card.done,
+.quest-item.done {
+    background: rgba(16, 185, 129, .09) !important;
+    border-color: rgba(87, 220, 184, .22) !important;
+}
+
+.task-card.boss {
+    background: linear-gradient(135deg, rgba(35, 17, 39, .90), rgba(17, 19, 42, .90)) !important;
+}
+
+.chest-card {
+    background: linear-gradient(135deg, rgba(48, 39, 16, .72), rgba(16, 19, 40, .86)) !important;
+}
+
+.microstep-item,
+.quest-item,
+.t-badge,
+.t-btn {
+    background: rgba(255,255,255,.045) !important;
+    color: #c6c9e2 !important;
+}
+
+.input-wrap textarea,
+.preview-fields input,
+.preview-fields select,
+select,
+input,
+textarea {
+    background: rgba(7, 10, 25, .90) !important;
+    color: #eef0ff !important;
+    border-color: rgba(150,157,255,.15) !important;
+}
+
+.input-wrap textarea::placeholder,
+input::placeholder,
+textarea::placeholder {
+    color: #676d8a !important;
+}
+
+.icon-btn.camera,
+.btn-discard,
+.ghost-btn,
+.chip-example {
+    background: rgba(255,255,255,.045) !important;
+    color: #aeb3d5 !important;
+    border-color: rgba(150,157,255,.14) !important;
+}
+
+.thinking-row,
+.reflow-banner,
+.boss-flag {
+    background: rgba(113, 100, 255, .08) !important;
+    color: #b9b4ff !important;
+    border-color: rgba(129,140,248,.18) !important;
+}
+
+.hour-row.sleep .h-track {
+    background: repeating-linear-gradient(135deg, rgba(184,181,214,.035) 0 8px, transparent 8px 16px) !important;
+}
+
+.hour-row .h-label {
+    color: #676d8a !important;
+}
+
+.timeline-scroll::-webkit-scrollbar-thumb {
+    background: rgba(129,140,248,.24) !important;
+}
+
+/* Settings is dark by default — no appearance/theme controls. */
+.cx-settings-overlay {
+    background: rgba(1, 3, 12, .76) !important;
+    backdrop-filter: blur(16px) !important;
+}
+
+.cx-settings-box {
+    background:
+        radial-gradient(circle at 90% 0%, rgba(113,100,255,.10), transparent 30%),
+        linear-gradient(145deg, #0d1126, #090c1d) !important;
+    color: #eef0ff !important;
+    border-color: rgba(150,157,255,.16) !important;
+    box-shadow: 0 30px 100px rgba(0,0,0,.48) !important;
+}
+
+.cx-settings-header h2,
+.cx-settings-section-title strong,
+.cx-setting-info strong,
+.cx-settings-about strong {
+    color: #f2f3ff !important;
+}
+
+.cx-settings-header p,
+.cx-settings-section-title small,
+.cx-setting-info small,
+.cx-settings-about span,
+.cx-settings-about small {
+    color: #858ba9 !important;
+}
+
+.cx-settings-card {
+    background: rgba(255,255,255,.035) !important;
+    border-color: rgba(150,157,255,.12) !important;
+}
+
+.cx-setting-select,
+.cx-setting-action {
+    background: rgba(255,255,255,.055) !important;
+    color: #e7e9ff !important;
+    border-color: rgba(150,157,255,.15) !important;
+}
+
+/* Login modal */
+.cx-login-overlay {
+    background: rgba(1,3,12,.78) !important;
+    backdrop-filter: blur(16px) !important;
+}
+
+.cx-login-box {
+    background:
+        radial-gradient(circle at 90% 0%, rgba(113,100,255,.12), transparent 32%),
+        linear-gradient(145deg, #0d1126, #090c1d) !important;
+    color: #eef0ff !important;
+    border-color: rgba(150,157,255,.16) !important;
+    box-shadow: 0 30px 100px rgba(0,0,0,.52) !important;
+}
+
+.cx-login-box h2,
+.cx-login-box strong,
+.cx-login-box label {
+    color: #f2f3ff !important;
+}
+
+.cx-login-box p,
+.cx-login-box small {
+    color: #858ba9 !important;
+}
+
+.cx-login-box input {
+    background: rgba(5,7,18,.80) !important;
+    color: #f2f3ff !important;
+    border-color: rgba(150,157,255,.15) !important;
+}
+
+/* Nova status / decorative elements */
+.cx-space-card,
+.cx-space-hero,
+.cx-space-stat,
+.cx-space-core-panel {
+    color: #eef0ff !important;
+}
+
+/* Make accidental white buttons/links inside the redesigned layer consistent. */
+.cx-space-card button,
+.cx-space-hero button,
+.cx-space-stat button {
+    color: #eef0ff;
+}
+
+/* Scrollbars */
+* {
+    scrollbar-color: rgba(129,140,248,.28) #080b19;
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: #080b19;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: rgba(129,140,248,.25);
+    border-radius: 999px;
+}
+
+/* Never display a legacy theme/appearance control if an old cached node survives. */
+#cxThemeToggle,
+#cxSettingsTheme,
+[data-cx-theme-control],
+.cx-theme-control,
+.cx-appearance-control {
+    display: none !important;
+}
+
+/* =========================================================
+   NOVA HERO CHAT — clean dark space UI
+   ========================================================= */
+#cxNovaHeroChat{
+    position:absolute;
+    right:345px;
+    bottom:18px;
+    width:300px;
+    z-index:8;
+    padding:12px;
+    border:1px solid rgba(145,151,235,.14);
+    border-radius:16px;
+    background:linear-gradient(145deg,rgba(14,18,41,.90),rgba(7,10,25,.84));
+    box-shadow:0 18px 50px rgba(0,0,0,.28),0 0 35px rgba(95,82,255,.06);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+}
+.cx-hero-chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.cx-hero-chat-status{font:800 9px/1 Inter,sans-serif;letter-spacing:1.5px;color:#aeb5d8;display:flex;align-items:center;gap:7px}
+.cx-hero-chat-status span{width:6px;height:6px;border-radius:50%;background:#8d83ff;box-shadow:0 0 10px rgba(141,131,255,.8)}
+.cx-hero-chat-label{font:700 8px/1 Inter,sans-serif;letter-spacing:1.2px;color:#555d86}
+.cx-hero-chat-messages{height:52px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:1px 2px 5px;scrollbar-width:none}
+.cx-hero-chat-messages::-webkit-scrollbar{display:none}
+.cx-hero-chat-bubble{max-width:88%;padding:7px 9px;border-radius:10px;font:500 10px/1.45 Inter,sans-serif;word-break:break-word}
+.cx-hero-chat-bubble.nova{align-self:flex-start;background:rgba(34,39,76,.72);color:#dfe2f7;border:1px solid rgba(130,137,224,.10)}
+.cx-hero-chat-bubble.user{align-self:flex-end;background:rgba(101,91,255,.18);color:#d9d7ff;border:1px solid rgba(125,113,255,.18)}
+.cx-hero-chat-bubble.thinking{opacity:.55}
+.cx-hero-chat-form{display:flex;gap:7px;margin-top:7px}
+.cx-hero-chat-form input{min-width:0;flex:1;height:31px!important;padding:0 10px!important;border-radius:9px!important;background:rgba(4,7,20,.78)!important;border:1px solid rgba(136,143,224,.12)!important;color:#e8eaff!important;font:500 10px Inter,sans-serif!important;outline:none}
+.cx-hero-chat-form input:focus{border-color:rgba(124,113,255,.38)!important;box-shadow:0 0 0 3px rgba(105,91,255,.07)}
+.cx-hero-chat-form input::placeholder{color:#62698d!important}
+.cx-hero-chat-form button{width:31px;height:31px;border:0;border-radius:9px;background:linear-gradient(135deg,#7669ff,#566fff);color:#fff;cursor:pointer;font-size:15px;box-shadow:0 7px 18px rgba(91,86,255,.20)}
+.cx-hero-chat-form button:active{transform:scale(.96)}
+@media (max-width:1100px){
+  #cxNovaHeroChat{right:310px;width:270px}
+}
+@media (max-width:900px){
+  #cxNovaHeroChat{right:25px;bottom:18px;width:300px;opacity:.96}
+  .hero{padding-bottom:150px!important}
+}
+@media (max-width:650px){
+  #cxNovaHeroChat{position:relative;right:auto;bottom:auto;width:auto;margin-top:22px}
+  .hero{padding-right:20px!important;padding-bottom:28px!important}
+}
+
+/* =========================================================
+   NOVA CHAT — launcher + clean expanded conversation
+   ========================================================= */
+#cxNovaChatLauncher {
+    position: absolute;
+    right: 300px;
+    top: 108px;
+    z-index: 12;
+    width: 270px;
+    min-height: 58px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(139,132,255,.26);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(24,28,58,.96), rgba(9,12,29,.96));
+    color: #e8e9ff;
+    text-align: left;
+    font: 700 12px/1.45 Inter, sans-serif;
+    letter-spacing: .1px;
+    box-shadow: 0 16px 40px rgba(0,0,0,.28), 0 0 30px rgba(101,91,255,.10);
+    cursor: pointer;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+#cxNovaChatLauncher::after {
+    content: "";
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translateY(-50%) rotate(45deg);
+    background: #11152f;
+    border-top: 1px solid rgba(139,132,255,.26);
+    border-right: 1px solid rgba(139,132,255,.26);
+}
+#cxNovaChatLauncher:hover {
+    transform: translateY(-2px);
+    border-color: rgba(139,132,255,.48);
+    box-shadow: 0 20px 48px rgba(0,0,0,.34), 0 0 34px rgba(101,91,255,.16);
+}
+#cxNovaChatLauncher:focus-visible {
+    outline: 2px solid rgba(147,139,255,.8);
+    outline-offset: 4px;
+}
+#cxNovaChatLauncher.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px) scale(.98);
+}
+.cx-launcher-dot {
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #8d83ff;
+    box-shadow: 0 0 12px rgba(141,131,255,.9);
+}
+
+#cxNovaHeroChat {
+    position: absolute;
+    right: 325px;
+    top: 40px;
+    width: 390px;
+    height: 275px;
+    z-index: 13;
+    display: flex;
+    flex-direction: column;
+    padding: 17px;
+    border: 1px solid rgba(145,151,235,.20);
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(17,21,47,.985), rgba(7,10,25,.985));
+    box-shadow: 0 28px 80px rgba(0,0,0,.40), 0 0 45px rgba(95,82,255,.09);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    opacity: 0;
+    transform: translateY(8px) scale(.98);
+    transition: opacity .18s ease, transform .18s ease;
+}
+#cxNovaHeroChat[hidden] { display: none; }
+#cxNovaHeroChat.is-open { opacity: 1; transform: translateY(0) scale(1); }
+.cx-hero-chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(145,151,235,.10);
+}
+.cx-hero-chat-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #d8d9f5;
+    font: 800 10px/1 Inter, sans-serif;
+    letter-spacing: 1.7px;
+}
+.cx-hero-chat-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #8d83ff;
+    box-shadow: 0 0 12px rgba(141,131,255,.9);
+}
+.cx-hero-chat-subtitle {
+    margin-top: 5px;
+    color: #656d98;
+    font: 600 10px/1 Inter, sans-serif;
+}
+.cx-hero-chat-close {
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(145,151,235,.12);
+    border-radius: 9px;
+    background: rgba(255,255,255,.035);
+    color: #9da4ca;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+}
+.cx-hero-chat-close:hover { background: rgba(255,255,255,.07); color:#fff; }
+.cx-hero-chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 14px 3px 10px;
+    scrollbar-width: thin;
+}
+.cx-hero-chat-bubble {
+    max-width: 82%;
+    padding: 10px 12px;
+    border-radius: 13px;
+    font: 500 12px/1.5 Inter, sans-serif;
+    word-break: break-word;
+}
+.cx-hero-chat-bubble.nova {
+    align-self: flex-start;
+    background: rgba(37,42,82,.78);
+    color: #e4e6fa;
+    border: 1px solid rgba(130,137,224,.13);
+    border-bottom-left-radius: 5px;
+}
+.cx-hero-chat-bubble.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, rgba(103,91,255,.28), rgba(76,101,255,.18));
+    color: #eeedff;
+    border: 1px solid rgba(125,113,255,.22);
+    border-bottom-right-radius: 5px;
+}
+.cx-hero-chat-bubble.thinking { opacity: .55; }
+.cx-hero-chat-form {
+    display: flex;
+    gap: 9px;
+    margin-top: 5px;
+}
+.cx-hero-chat-form input {
+    min-width: 0;
+    flex: 1;
+    height: 42px !important;
+    padding: 0 13px !important;
+    border-radius: 11px !important;
+    background: rgba(4,7,20,.90) !important;
+    border: 1px solid rgba(136,143,224,.16) !important;
+    color: #e8eaff !important;
+    font: 500 12px Inter, sans-serif !important;
+    outline: none;
+}
+.cx-hero-chat-form input:focus {
+    border-color: rgba(124,113,255,.50) !important;
+    box-shadow: 0 0 0 3px rgba(105,91,255,.08);
+}
+.cx-hero-chat-form input::placeholder { color:#656c90 !important; }
+.cx-hero-chat-form button {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(135deg,#7669ff,#566fff);
+    color: #fff;
+    cursor: pointer;
+    font-size: 17px;
+    box-shadow: 0 8px 22px rgba(91,86,255,.24);
+}
+.cx-hero-chat-form button:hover { filter: brightness(1.08); }
+.cx-hero-chat-form button:active { transform: scale(.96); }
+
+@media (max-width: 1150px) {
+    #cxNovaChatLauncher { right: 285px; width: 245px; }
+    #cxNovaHeroChat { right: 285px; width: 360px; }
+}
+@media (max-width: 900px) {
+    #cxNovaChatLauncher { right: 26px; top: 112px; }
+    #cxNovaHeroChat { right: 24px; top: 32px; width: min(390px, calc(100% - 48px)); height: 270px; }
+}
+@media (max-width: 650px) {
+    #cxNovaChatLauncher { right: 18px; top: auto; bottom: 22px; width: calc(100% - 36px); }
+    #cxNovaHeroChat { right: 18px; top: 18px; width: calc(100% - 36px); height: 290px; }
+    .hero { padding-bottom: 115px !important; }
+}
+
+/* =========================================================
+   NOVA HERO — CLEAN COMPOSITION V4
+   Keep title clear; robot + chat live in a dedicated visual zone.
+   ========================================================= */
+.hero {
+    position: relative !important;
+    min-height: 330px !important;
+    padding: 48px 390px 34px 0 !important;
+    overflow: visible !important;
+}
+.hero h1 {
+    max-width: 720px !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+.hero p {
+    max-width: 650px !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+/* Robot stays in the dedicated right-side visual area. */
+#cxSpaceCore {
+    right: 0 !important;
+    top: 26px !important;
+    width: 310px !important;
+    height: 280px !important;
+    z-index: 5 !important;
+}
+.cx-space-core-robot {
+    top: 55% !important;
+}
+
+/* Launcher sits in the gap between the text and robot, never over the heading. */
+#cxNovaChatLauncher {
+    left: auto !important;
+    right: 275px !important;
+    top: 74px !important;
+    width: 300px !important;
+    min-height: 60px !important;
+    z-index: 20 !important;
+    border-radius: 15px !important;
+    padding: 13px 16px !important;
+    box-shadow: 0 18px 42px rgba(0,0,0,.30), 0 0 24px rgba(101,91,255,.09) !important;
+}
+#cxNovaChatLauncher::after {
+    right: -8px !important;
+    width: 15px !important;
+    height: 15px !important;
+}
+
+/* Expanded chat uses the same visual zone and is fully detached from the title. */
+#cxNovaHeroChat {
+    left: auto !important;
+    right: 270px !important;
+    top: 30px !important;
+    bottom: auto !important;
+    width: 350px !important;
+    height: 285px !important;
+    z-index: 21 !important;
+    padding: 16px !important;
+    border-radius: 18px !important;
+}
+
+/* Keep the hero from allowing decorative layers to intercept clicks. */
+.hero::before,
+.hero::after {
+    pointer-events: none !important;
+}
+
+@media (max-width: 1100px) {
+    .hero {
+        padding-right: 350px !important;
+    }
+    .hero h1 {
+        max-width: 650px !important;
+    }
+    #cxSpaceCore {
+        width: 280px !important;
+        right: -5px !important;
+    }
+    #cxNovaChatLauncher {
+        right: 245px !important;
+        width: 270px !important;
+    }
+    #cxNovaHeroChat {
+        right: 235px !important;
+        width: 330px !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero {
+        min-height: 520px !important;
+        padding: 34px 0 285px !important;
+    }
+    .hero h1,
+    .hero p {
+        max-width: 100% !important;
+    }
+    #cxSpaceCore {
+        right: 0 !important;
+        top: auto !important;
+        bottom: 0 !important;
+    }
+    #cxNovaChatLauncher {
+        right: 250px !important;
+        top: auto !important;
+        bottom: 60px !important;
+        width: 250px !important;
+    }
+    #cxNovaHeroChat {
+        right: 220px !important;
+        top: auto !important;
+        bottom: 30px !important;
+        width: 320px !important;
+    }
+}
+
+@media (max-width: 650px) {
+    .hero {
+        min-height: 600px !important;
+        padding: 28px 0 330px !important;
+    }
+    #cxSpaceCore {
+        right: 50% !important;
+        transform: translateX(50%) !important;
+        width: 280px !important;
+    }
+    #cxNovaChatLauncher {
+        left: 50% !important;
+        right: auto !important;
+        bottom: 275px !important;
+        top: auto !important;
+        transform: translateX(-50%) !important;
+        width: min(310px, calc(100% - 36px)) !important;
+    }
+    #cxNovaHeroChat {
+        left: 50% !important;
+        right: auto !important;
+        bottom: 24px !important;
+        top: auto !important;
+        transform: translateX(-50%) !important;
+        width: min(350px, calc(100% - 36px)) !important;
+    }
+}
+
+/* =========================================================
+   NOVA HERO — CLEAN SIDE-BY-SIDE V5
+   Robot sits beside the TimeAgent title.
+   Launcher sits to the robot's right.
+   Expanded chat occupies the open right-side space.
+   ========================================================= */
+.hero {
+    position: relative !important;
+    min-height: 350px !important;
+    padding: 54px 520px 42px 0 !important;
+    overflow: visible !important;
+}
+
+.hero h1 {
+    max-width: 800px !important;
+    position: relative !important;
+    z-index: 4 !important;
+}
+
+.hero p {
+    max-width: 700px !important;
+    position: relative !important;
+    z-index: 4 !important;
+}
+
+/* Robot: immediately to the right of the title, not floating above it. */
+#cxSpaceCore {
+    left: auto !important;
+    right: 310px !important;
+    top: 42px !important;
+    width: 235px !important;
+    height: 270px !important;
+    z-index: 6 !important;
+    pointer-events: none !important;
+}
+
+#cxSpaceCore .cx-space-core-robot {
+    top: 48% !important;
+    transform-origin: center center !important;
+}
+
+#cxSpaceCore .cx-space-core-label {
+    bottom: 2px !important;
+}
+
+/* Launcher: clean speech bubble to the right of the robot. */
+#cxNovaChatLauncher {
+    left: auto !important;
+    right: 22px !important;
+    top: 112px !important;
+    width: 250px !important;
+    min-height: 58px !important;
+    padding: 12px 15px !important;
+    z-index: 30 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 16px 36px rgba(0,0,0,.26), 0 0 22px rgba(101,91,255,.07) !important;
+}
+
+#cxNovaChatLauncher::after {
+    display: none !important;
+}
+
+/* Small connector pointing toward Nova. */
+#cxNovaChatLauncher::before {
+    content: "" !important;
+    position: absolute !important;
+    left: -7px !important;
+    top: 50% !important;
+    width: 13px !important;
+    height: 13px !important;
+    transform: translateY(-50%) rotate(45deg) !important;
+    background: #11152f !important;
+    border-left: 1px solid rgba(139,132,255,.26) !important;
+    border-bottom: 1px solid rgba(139,132,255,.26) !important;
+}
+
+/* Expanded chat: uses the open area on the right and never covers the title. */
+#cxNovaHeroChat {
+    left: auto !important;
+    right: 18px !important;
+    top: 38px !important;
+    bottom: auto !important;
+    width: 390px !important;
+    height: 300px !important;
+    z-index: 31 !important;
+}
+
+/* Prevent the hidden chat from affecting layout/clicks. */
+#cxNovaHeroChat[hidden] {
+    display: none !important;
+}
+
+/* Keep decorative hero layers out of the interaction path. */
+.hero::before,
+.hero::after,
+#cxSpaceCore .cx-space-orbit,
+#cxSpaceCore .cx-space-core-glow {
+    pointer-events: none !important;
+}
+
+@media (max-width: 1250px) {
+    .hero {
+        padding-right: 460px !important;
+    }
+    #cxSpaceCore {
+        right: 250px !important;
+        width: 215px !important;
+    }
+    #cxNovaChatLauncher {
+        right: 18px !important;
+        width: 220px !important;
+    }
+    #cxNovaHeroChat {
+        right: 18px !important;
+        width: 350px !important;
+    }
+}
+
+@media (max-width: 1000px) {
+    .hero {
+        min-height: 500px !important;
+        padding: 38px 0 270px !important;
+    }
+    .hero h1,
+    .hero p {
+        max-width: 100% !important;
+    }
+    #cxSpaceCore {
+        left: 50% !important;
+        right: auto !important;
+        top: auto !important;
+        bottom: 0 !important;
+        transform: translateX(-50%) !important;
+        width: 220px !important;
+    }
+    #cxNovaChatLauncher {
+        left: 50% !important;
+        right: auto !important;
+        top: auto !important;
+        bottom: 208px !important;
+        transform: translateX(-50%) !important;
+        width: min(280px, calc(100% - 40px)) !important;
+    }
+    #cxNovaHeroChat {
+        left: 50% !important;
+        right: auto !important;
+        top: auto !important;
+        bottom: 20px !important;
+        transform: translateX(-50%) !important;
+        width: min(390px, calc(100% - 40px)) !important;
+    }
+}
+
+@media (max-width: 650px) {
+    .hero {
+        min-height: 570px !important;
+        padding: 28px 0 315px !important;
+    }
+    #cxSpaceCore {
+        width: 205px !important;
+    }
+    #cxNovaChatLauncher {
+        bottom: 245px !important;
+        width: calc(100% - 36px) !important;
+    }
+    #cxNovaHeroChat {
+        bottom: 18px !important;
+        width: calc(100% - 36px) !important;
+        height: 285px !important;
+    }
+}
+
+
+/* =========================================================
+   CHRONOVA V6 — CLEAN SPACE RAIL + DARK SURFACES
+   Thin luminous sidebar rail. Expands only on intentional hover/focus.
+   ========================================================= */
+#chronovaSidebar {
+    position: fixed !important;
+    top: 92px !important;
+    left: 0 !important;
+    bottom: 18px !important;
+    width: 248px !important;
+    max-width: 248px !important;
+    box-sizing: border-box !important;
+    padding: 16px !important;
+    border-radius: 0 22px 22px 0 !important;
+    transform: translateX(calc(-100% + 8px)) !important;
+    background: rgba(9, 12, 29, .94) !important;
+    border: 1px solid rgba(139, 132, 255, .14) !important;
+    border-left: 0 !important;
+    box-shadow: 18px 0 55px rgba(0,0,0,.22) !important;
+    backdrop-filter: blur(24px) saturate(130%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(130%) !important;
+    transition: transform .30s cubic-bezier(.22,.75,.2,1), box-shadow .30s ease !important;
+    overflow: hidden !important;
+}
+
+/* Luminous edge: the only thing visible while collapsed. */
+#chronovaSidebar::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 18% !important;
+    left: 2px !important;
+    width: 3px !important;
+    height: 64% !important;
+    border-radius: 999px !important;
+    background: linear-gradient(180deg, transparent, #7d72ff 25%, #9c91ff 50%, #55d9e7 75%, transparent) !important;
+    box-shadow: 0 0 9px rgba(125,114,255,.85), 0 0 24px rgba(85,217,231,.22) !important;
+    pointer-events: auto !important;
+    z-index: 3 !important;
+}
+
+#chronovaSidebar::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 1px !important;
+    width: 5px !important;
+    height: 36px !important;
+    transform: translateY(-50%) !important;
+    border-radius: 999px !important;
+    background: rgba(255,255,255,.70) !important;
+    box-shadow: 0 0 12px rgba(141,131,255,.95) !important;
+    opacity: .75 !important;
+    pointer-events: none !important;
+    z-index: 4 !important;
+}
+
+#chronovaSidebar > * {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity .16s ease !important;
+}
+
+#chronovaSidebar:hover,
+#chronovaSidebar:focus-within,
+#chronovaSidebar.cx-open {
+    transform: translateX(0) !important;
+    box-shadow: 18px 0 70px rgba(0,0,0,.34), 0 0 34px rgba(105,92,255,.07) !important;
+}
+
+#chronovaSidebar:hover > *,
+#chronovaSidebar:focus-within > *,
+#chronovaSidebar.cx-open > * {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+#chronovaSidebar:hover::after,
+#chronovaSidebar:focus-within::after,
+#chronovaSidebar.cx-open::after {
+    opacity: 0 !important;
+}
+
+.cx-side-brand {
+    padding: 6px 6px 16px !important;
+}
+
+.cx-nav-label {
+    color: #737aa3 !important;
+    letter-spacing: 1.8px !important;
+    font-size: 9px !important;
+}
+
+.cx-nav-item {
+    min-height: 44px !important;
+    border-radius: 12px !important;
+    color: #aeb4d3 !important;
+}
+
+.cx-nav-item:hover {
+    background: rgba(125,114,255,.08) !important;
+    color: #e7e8ff !important;
+}
+
+.cx-nav-item.active {
+    background: linear-gradient(90deg, rgba(125,114,255,.16), rgba(125,114,255,.055)) !important;
+    color: #c8c3ff !important;
+    box-shadow: inset 2px 0 0 #8176ff !important;
+}
+
+.cx-nav-icon {
+    background: rgba(30,35,68,.72) !important;
+    border: 1px solid rgba(141,148,229,.10) !important;
+}
+
+/* =========================================================
+   DARK CONSISTENCY — PHOTO UPLOAD / ALARM / DAILY CHEST
+   Remove remaining white surfaces from the original stylesheet.
+   ========================================================= */
+.modal-overlay {
+    background: rgba(2, 4, 14, .78) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+}
+
+.modal-box {
+    background: linear-gradient(145deg, rgba(16,20,43,.98), rgba(9,12,28,.98)) !important;
+    color: #eef0ff !important;
+    border: 1px solid rgba(141,148,229,.16) !important;
+    box-shadow: 0 30px 90px rgba(0,0,0,.48), 0 0 40px rgba(100,90,255,.06) !important;
+}
+
+.modal-box h2 {
+    color: #f1f2ff !important;
+}
+
+.modal-box p.sub,
+.field-row label {
+    color: #9da5c7 !important;
+}
+
+.field-row input[type="time"] {
+    background: rgba(5,8,21,.92) !important;
+    color: #eef0ff !important;
+    border-color: rgba(141,148,229,.16) !important;
+}
+
+.dropzone {
+    background: linear-gradient(145deg, rgba(23,27,56,.72), rgba(12,16,36,.82)) !important;
+    border-color: rgba(129,118,255,.38) !important;
+    color: #e9ebff !important;
+}
+
+.dropzone:hover {
+    background: rgba(34,38,76,.78) !important;
+    border-color: rgba(141,131,255,.65) !important;
+    box-shadow: 0 0 28px rgba(101,91,255,.08) !important;
+}
+
+.dropzone b {
+    color: #edf0ff !important;
+}
+
+.dropzone small {
+    color: #8189ac !important;
+}
+
+.modal-close {
+    background: rgba(255,255,255,.055) !important;
+    color: #9da5c7 !important;
+    border: 1px solid rgba(141,148,229,.12) !important;
+}
+
+.modal-close:hover {
+    background: rgba(125,114,255,.14) !important;
+    color: #fff !important;
+}
+
+.scan-preview-img {
+    border: 1px solid rgba(141,148,229,.15) !important;
+}
+
+/* Daily chest card — dark glass with a restrained warm accent. */
+.chest-card {
+    background: linear-gradient(135deg, rgba(38,32,20,.72), rgba(12,16,35,.90)) !important;
+    border: 1px dashed rgba(244,193,75,.28) !important;
+    color: #eef0ff !important;
+}
+
+.chest-card:hover {
+    background: linear-gradient(135deg, rgba(51,42,22,.78), rgba(15,19,41,.94)) !important;
+    border-color: rgba(244,193,75,.42) !important;
+}
+
+.chest-card .chest-txt b {
+    color: #f2f3ff !important;
+}
+
+.chest-card .chest-txt small {
+    color: #a6acc8 !important;
+}
+
+/* Alarm button/list in the dashboard. */
+.alarm-header-btn,
+.alarm-list-item {
+    background: rgba(13,17,38,.78) !important;
+    color: #e9ebff !important;
+    border-color: rgba(141,148,229,.14) !important;
+}
+
+.alarm-header-btn:hover,
+.alarm-list-item:hover {
+    background: rgba(24,29,59,.90) !important;
+    border-color: rgba(129,118,255,.25) !important;
+}
+
+/* Full-screen ringing alarm keeps its functionality but matches Nova Space. */
+#alarmOverlay {
+    background: radial-gradient(circle at 50% 38%, rgba(93,72,151,.92), rgba(4,7,19,.98)) !important;
+    animation: novaAlarmPulse 1.5s infinite alternate !important;
+}
+
+@keyframes novaAlarmPulse {
+    from { box-shadow: inset 0 0 90px rgba(126,108,255,.06); }
+    to   { box-shadow: inset 0 0 140px rgba(126,108,255,.18); }
+}
+
+.alarm-content {
+    color: #f3f4ff !important;
+    padding: 28px !important;
+    background: rgba(13,17,38,.72) !important;
+    border: 1px solid rgba(141,148,229,.16) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 30px 90px rgba(0,0,0,.42) !important;
+    backdrop-filter: blur(18px) !important;
+}
+
+.alarm-label { color: #f3f4ff !important; }
+.alarm-sub { color: #a6acc8 !important; opacity: 1 !important; }
+
+.alarm-actions .snooze-btn {
+    background: rgba(255,255,255,.055) !important;
+    color: #d9dcf4 !important;
+    border-color: rgba(141,148,229,.20) !important;
+}
+
+.alarm-actions .stop-btn {
+    background: linear-gradient(135deg, #7669ff, #566fff) !important;
+    color: #fff !important;
+}
+
+/* In-app notification cards should never fall back to white. */
+.notif-banner {
+    background: rgba(13,17,38,.94) !important;
+    color: #e9ebff !important;
+    border-color: rgba(141,148,229,.14) !important;
+    box-shadow: 0 18px 50px rgba(0,0,0,.35) !important;
+}
+
+/* Focus timer center also follows the same dark surface. */
+.pomo-ring .inner {
+    background: rgba(8,11,27,.96) !important;
+    color: #eef0ff !important;
+    border: 1px solid rgba(141,148,229,.10) !important;
+}
+
+.pomo-ring .inner .time { color: #f1f2ff !important; }
+.pomo-ring .inner .mode { color: #8f96b8 !important; }
+
+@media (max-width: 900px) {
+    #chronovaSidebar { display: none !important; }
+}
+
+/* =========================================================
+   CHRONOVA — MINIMAL CLOSED SIDEBAR RAIL
+   Closed state intentionally shows only a thin luminous edge.
+   The full sidebar never consumes page space.
+   ========================================================= */
+#chronovaSidebar {
+    left: 0 !important;
+    top: 96px !important;
+    bottom: 20px !important;
+    width: 248px !important;
+    transform: translateX(calc(-100% + 5px)) !important;
+    border-left: 0 !important;
+    border-radius: 0 20px 20px 0 !important;
+    box-shadow: none !important;
+    background: rgba(9, 12, 29, .96) !important;
+    overflow: visible !important;
+}
+
+/* Invisible 22px activation zone. It lets the user discover/hover the rail
+   without making the visible strip thick or visually intrusive. */
+#chronovaSidebar::before {
+    content: "⌄" !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: calc(100% - 9px) !important;
+    width: 9px !important;
+    height: 42px !important;
+    transform: translateY(-50%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: rgba(226,230,255,.92) !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    background: linear-gradient(180deg, rgba(122,111,255,.86), rgba(76,214,232,.72)) !important;
+    border: 1px solid rgba(214,218,255,.22) !important;
+    border-left: 0 !important;
+    border-radius: 0 999px 999px 0 !important;
+    box-shadow: 0 0 8px rgba(130,118,255,.95), 0 0 22px rgba(76,214,232,.22) !important;
+    pointer-events: none !important;
+    z-index: 12 !important;
+    transition: opacity .18s ease, transform .18s ease !important;
+}
+
+/* The actual visible Nova rail. */
+#chronovaSidebar::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 16% !important;
+    left: calc(100% - 4px) !important;
+    width: 3px !important;
+    height: 64% !important;
+    transform: none !important;
+    border-radius: 999px !important;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(125,114,255,.72) 20%,
+        #9187ff 50%,
+        rgba(85,217,231,.72) 80%,
+        transparent 100%
+    ) !important;
+    box-shadow:
+        0 0 7px rgba(125,114,255,.9),
+        0 0 18px rgba(85,217,231,.18) !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+    z-index: 11 !important;
+    transition: opacity .18s ease, box-shadow .18s ease !important;
+}
+
+/* Small handle makes the hidden navigation discoverable without looking
+   like a leftover piece of the old sidebar. */
+#chronovaSidebar > .cx-side-brand::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+
+/* Open state: the rail disappears and the complete sidebar returns. */
+#chronovaSidebar:hover,
+#chronovaSidebar:focus-within,
+#chronovaSidebar.cx-open {
+    transform: translateX(0) !important;
+    box-shadow:
+        18px 0 70px rgba(0,0,0,.34),
+        0 0 34px rgba(105,92,255,.07) !important;
+}
+
+#chronovaSidebar:hover::after,
+#chronovaSidebar:focus-within::after,
+#chronovaSidebar.cx-open::after,
+#chronovaSidebar:hover::before,
+#chronovaSidebar:focus-within::before,
+#chronovaSidebar.cx-open::before,
+#chronovaSidebar:hover > .cx-side-brand::before,
+#chronovaSidebar:focus-within > .cx-side-brand::before,
+#chronovaSidebar.cx-open > .cx-side-brand::before {
+    opacity: 0 !important;
+}
+
+#chronovaSidebar:hover > *,
+#chronovaSidebar:focus-within > *,
+#chronovaSidebar.cx-open > * {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+@media (max-width: 900px) {
+    #chronovaSidebar {
+        display: none !important;
+    }
+}
+
+
+/* =========================================================
+   CHRONOVA — HEADER BREATHING ROOM
+   Keep the brand comfortably away from the viewport edge.
+   ========================================================= */
+@media (min-width: 901px) {
+    header.top .top-inner {
+        padding-left: 30px !important;
+        padding-right: 30px !important;
+        box-sizing: border-box !important;
+    }
+
+    header.top .brand {
+        margin-left: 6px !important;
+    }
+}
+
+@media (max-width: 900px) {
+    header.top .top-inner {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* =========================================================
+   CHRONOVA V9.1 — NOVA CORE ENTRANCE
+   Replaces only the Entrance robot. Main app remains unchanged.
+   ========================================================= */
+.cx-welcome-nova-stage{
+    position:absolute;left:50%;top:47%;width:clamp(360px,42vw,610px);height:clamp(410px,61vh,630px);
+    transform:translate(-50%,-50%);z-index:10;pointer-events:none;
+    perspective:900px;
+}
+.cx-nova-aura{position:absolute;left:50%;top:50%;width:72%;aspect-ratio:1;transform:translate(-50%,-50%);
+    border-radius:50%;background:radial-gradient(circle,rgba(111,95,255,.30),rgba(73,67,205,.10) 38%,transparent 70%);
+    filter:blur(28px);animation:cxNovaAura 4.2s ease-in-out infinite}
+@keyframes cxNovaAura{50%{transform:translate(-50%,-50%) scale(1.09);opacity:.78}}
+.cx-nova-ring{position:absolute;left:50%;top:50%;border:1px solid rgba(153,143,255,.28);border-radius:50%;transform-style:preserve-3d;
+    box-shadow:0 0 28px rgba(105,91,255,.08);}
+.cx-nova-ring-a{width:62%;aspect-ratio:1;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(16deg);animation:cxNovaOrbitA 12s linear infinite}
+.cx-nova-ring-b{width:77%;aspect-ratio:1;transform:translate(-50%,-50%) rotateX(64deg) rotateZ(-24deg);border-color:rgba(102,206,255,.19);animation:cxNovaOrbitB 16s linear infinite reverse}
+.cx-nova-ring-c{width:47%;aspect-ratio:1;transform:translate(-50%,-50%) rotateY(65deg) rotateZ(10deg);border-color:rgba(194,157,255,.18);animation:cxNovaOrbitC 10s linear infinite}
+@keyframes cxNovaOrbitA{to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(376deg)}}
+@keyframes cxNovaOrbitB{to{transform:translate(-50%,-50%) rotateX(64deg) rotateZ(-384deg)}}
+@keyframes cxNovaOrbitC{to{transform:translate(-50%,-50%) rotateY(65deg) rotateZ(370deg)}}
+.cx-nova-orbit-dot{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;z-index:5;background:#a9e8ff;box-shadow:0 0 13px #91dfff,0 0 28px rgba(102,183,255,.6)}
+.cx-nova-dot-a{animation:cxNovaDotA 6s linear infinite}
+.cx-nova-dot-b{background:#b8a6ff;box-shadow:0 0 13px #9c8cff,0 0 28px rgba(125,100,255,.55);animation:cxNovaDotB 8s linear infinite}
+@keyframes cxNovaDotA{from{transform:rotate(0deg) translateX(150px) rotate(0deg)}to{transform:rotate(360deg) translateX(150px) rotate(-360deg)}}
+@keyframes cxNovaDotB{from{transform:rotate(0deg) translateX(-124px) rotate(0deg)}to{transform:rotate(-360deg) translateX(-124px) rotate(360deg)}}
+.cx-nova-core-shell{position:absolute;left:50%;top:50%;width:clamp(150px,18vw,205px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
+    transform-style:preserve-3d;border:1px solid rgba(219,215,255,.46);z-index:8;overflow:hidden;
+    background:radial-gradient(circle at 36% 31%,rgba(255,255,255,.98) 0 3%,rgba(203,194,255,.95) 10%,rgba(111,94,255,.78) 30%,rgba(40,32,112,.86) 57%,rgba(5,7,20,.98) 78%);
+    box-shadow:0 0 30px rgba(112,96,255,.45),0 0 100px rgba(91,73,255,.20),inset 0 0 32px rgba(255,255,255,.13);transition:box-shadow .22s ease}
+.cx-nova-core-shell::before{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 0 28px rgba(131,115,255,.22)}
+.cx-nova-core-glass{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent 35%,rgba(20,15,65,.10) 70%);}
+.cx-nova-core-light{position:absolute;left:50%;top:50%;width:42%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(circle,#fff 0 5%,#b8eaff 13%,#8c7dff 34%,rgba(83,64,255,.18) 70%,transparent 72%);
+    filter:blur(.2px);box-shadow:0 0 30px rgba(150,225,255,.75);animation:cxNovaCorePulse 2.6s ease-in-out infinite}
+@keyframes cxNovaCorePulse{50%{transform:translate(-50%,-50%) scale(1.12);opacity:.82}}
+.cx-nova-core-symbol{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:22px;text-shadow:0 0 18px #c4c0ff;z-index:2}
+.cx-nova-scan-line{position:absolute;left:50%;top:50%;width:64%;height:1px;transform:translate(-50%,-50%);z-index:9;background:linear-gradient(90deg,transparent,rgba(154,216,255,.75),transparent);filter:blur(.2px);animation:cxNovaScan 3.8s ease-in-out infinite}
+@keyframes cxNovaScan{0%,100%{transform:translate(-50%,-80px);opacity:.18}50%{transform:translate(-50%,80px);opacity:.72}}
+.cx-nova-caption{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;color:rgba(188,193,231,.58);font:700 8px Inter,sans-serif;letter-spacing:2px;white-space:nowrap}
+.cx-nova-caption span{width:6px;height:6px;border-radius:50%;background:#8de1ff;box-shadow:0 0 10px #8de1ff}
+.cx-welcome-nova-stage:hover .cx-nova-core-shell{box-shadow:0 0 38px rgba(137,116,255,.60),0 0 120px rgba(91,73,255,.27),inset 0 0 38px rgba(255,255,255,.15)}
+@media(max-width:1000px){.cx-welcome-nova-stage{left:58%;width:500px;height:560px}.cx-nova-dot-a{animation-name:cxNovaDotACompact}.cx-nova-dot-b{animation-name:cxNovaDotBCompact}}
+@keyframes cxNovaDotACompact{from{transform:rotate(0deg) translateX(128px)}to{transform:rotate(360deg) translateX(128px)}}
+@keyframes cxNovaDotBCompact{from{transform:rotate(0deg) translateX(-105px)}to{transform:rotate(-360deg) translateX(-105px)}}
+@media(max-width:760px){.cx-welcome-nova-stage{left:50%;top:52%;width:360px;height:410px}.cx-nova-core-shell{width:150px}.cx-nova-ring-a{width:63%}.cx-nova-ring-b{width:78%}.cx-nova-ring-c{width:49%}}
+@media(max-width:480px){.cx-welcome-nova-stage{top:49%;width:300px;height:350px}.cx-nova-core-shell{width:126px}.cx-nova-caption{bottom:0;font-size:7px}.cx-nova-dot-a{animation-name:cxNovaDotAMobile}.cx-nova-dot-b{animation-name:cxNovaDotBMobile}}
+@keyframes cxNovaDotAMobile{from{transform:rotate(0deg) translateX(105px)}to{transform:rotate(360deg) translateX(105px)}}
+@keyframes cxNovaDotBMobile{from{transform:rotate(0deg) translateX(-88px)}to{transform:rotate(-360deg) translateX(-88px)}}
+
+
+/* =========================================================
+   CHRONOVA V9.2 — ORBIT FOCUS
+   Left = philosophy / identity
+   Right = dominant Nova Core orbital system
+   ========================================================= */
+.cx-v91-entrance .cx-v91-stage{
+  width:min(1240px,calc(100vw - 64px));
+  min-height:min(720px,calc(100vh - 54px));
+  display:block;
+}
+.cx-v91-entrance .cx-v91-brand{
+  left:3.5%;
+  top:50%;
+  transform:translateY(-54%);
+  width:min(410px,34vw);
+  text-align:left;
+  z-index:10;
+}
+.cx-v91-entrance .cx-v91-brand .eyebrow{
+  margin-bottom:16px;
+  letter-spacing:.32em;
+}
+.cx-v91-entrance .cx-v91-brand h1{
+  font-size:clamp(48px,5.5vw,76px);
+}
+.cx-v91-entrance .cx-v91-brand p{
+  max-width:370px;
+  margin:18px 0 0;
+  font-size:15px;
+  line-height:1.7;
+}
+.cx-v91-entrance .cx-v91-orbit{
+  left:68%;
+  top:51%;
+  width:min(610px,50vw);
+  transform:translate(-50%,-50%);
+  border-color:rgba(145,131,255,.18);
+  box-shadow:
+    0 0 90px rgba(91,72,255,.08),
+    inset 0 0 80px rgba(91,72,255,.035);
+}
+.cx-v91-entrance .cx-v91-orbit::before{
+  inset:10%;
+  border-color:rgba(102,192,255,.14);
+  transform:rotate(28deg) scaleX(1.38);
+}
+.cx-v91-entrance .cx-v91-orbit::after{
+  inset:21%;
+  border-color:rgba(168,129,255,.13);
+  transform:rotate(-23deg) scaleX(1.48);
+}
+.cx-v91-entrance .cx-v91-core{
+  width:145px;
+  height:145px;
+  box-shadow:
+    0 0 35px rgba(115,91,255,.48),
+    0 0 135px rgba(82,67,255,.18),
+    inset 0 0 30px rgba(255,255,255,.12);
+}
+.cx-v91-entrance .cx-v91-core .inner{
+  width:48px;
+  height:48px;
+}
+.cx-v91-entrance .cx-v91-event{
+  min-width:130px;
+  padding:11px 13px;
+}
+.cx-v91-entrance .cx-v91-e1{left:2%;top:17%}
+.cx-v91-entrance .cx-v91-e2{right:-4%;top:25%}
+.cx-v91-entrance .cx-v91-e3{left:7%;bottom:13%}
+.cx-v91-entrance .cx-v91-e4{right:3%;bottom:9%}
+
+.cx-v92-divider{
+  position:absolute;
+  left:37%;
+  top:20%;
+  bottom:20%;
+  width:1px;
+  background:linear-gradient(
+    to bottom,
+    transparent,
+    rgba(155,145,255,.12) 25%,
+    rgba(155,145,255,.20) 50%,
+    rgba(155,145,255,.10) 75%,
+    transparent
+  );
+  z-index:2;
+}
+.cx-v92-divider::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:#aaa0ff;
+  box-shadow:0 0 15px #8e7fff;
+}
+.cx-v92-orbit-label{
+  position:absolute;
+  left:68%;
+  top:calc(51% + min(305px,25vw));
+  transform:translateX(-50%);
+  color:rgba(177,178,211,.43);
+  font-size:8px;
+  letter-spacing:.27em;
+  text-transform:uppercase;
+  z-index:7;
+  white-space:nowrap;
+}
+@media(max-width:900px){
+  .cx-v91-entrance .cx-v91-brand{
+    left:4%;
+    width:36%;
+  }
+  .cx-v91-entrance .cx-v91-orbit{
+    left:69%;
+    width:50vw;
+  }
+  .cx-v92-divider{left:39%}
+  .cx-v92-orbit-label{left:69%}
+}
+@media(max-width:680px){
+  .cx-v91-entrance .cx-v91-stage{width:calc(100vw - 28px)}
+  .cx-v91-entrance .cx-v91-brand{
+    left:50%;
+    top:24%;
+    width:90%;
+    transform:translateX(-50%);
+    text-align:center;
+  }
+  .cx-v91-entrance .cx-v91-brand h1{font-size:43px}
+  .cx-v91-entrance .cx-v91-brand p{margin-left:auto;margin-right:auto;font-size:13px}
+  .cx-v91-entrance .cx-v91-orbit{
+    left:50%;
+    top:67%;
+    width:min(360px,82vw);
+  }
+  .cx-v91-entrance .cx-v91-core{width:100px;height:100px}
+  .cx-v91-entrance .cx-v91-core .inner{width:34px;height:34px}
+  .cx-v91-entrance .cx-v91-event{display:none}
+  .cx-v92-divider{display:none}
+  .cx-v92-orbit-label{left:50%;top:calc(67% + 190px)}
+}
+
+
+/* =========================================================
+   CHRONOVA V9.2.1 — ACTUAL WELCOME LAYOUT FIX
+   IMPORTANT: V9 entrance uses cx-welcome-* classes.
+   This override targets the real DOM instead of legacy v91 names.
+   ========================================================= */
+
+/* Desktop: deliberately split the entrance into two visual columns. */
+#chronovaWelcome .cx-welcome-copy{
+  left:7%;
+  right:auto;
+  top:50%;
+  transform:translateY(-50%);
+  width:min(390px,34vw);
+  text-align:left;
+  z-index:20;
+}
+#chronovaWelcome .cx-welcome-nova-stage{
+  left:68%;
+  top:51%;
+  width:min(610px,52vw);
+  height:min(610px,72vh);
+  transform:translate(-50%,-50%);
+  z-index:12;
+}
+#chronovaWelcome .cx-nova-core-shell{
+  width:150px;
+  height:150px;
+}
+#chronovaWelcome .cx-nova-core-light{
+  width:52px;
+  height:52px;
+}
+#chronovaWelcome .cx-welcome-actions{
+  left:7%;
+  right:auto;
+  bottom:10%;
+  width:min(390px,34vw);
+  display:block;
+  z-index:30;
+}
+#chronovaWelcome .cx-welcome-actions-copy{
+  text-align:left;
+  margin-bottom:12px;
+}
+#chronovaWelcome .cx-welcome-action-buttons{
+  justify-content:flex-start;
+}
+#chronovaWelcome .cx-welcome-footer{
+  left:7%;
+  right:auto;
+  width:min(390px,34vw);
+  justify-content:space-between;
+}
+
+/* Add a subtle center divide so the composition reads intentionally. */
+#chronovaWelcome::after{
+  content:"";
+  position:absolute;
+  left:38%;
+  top:18%;
+  bottom:18%;
+  width:1px;
+  background:linear-gradient(to bottom,transparent,rgba(159,148,255,.13) 25%,rgba(159,148,255,.20) 50%,rgba(159,148,255,.10) 75%,transparent);
+  pointer-events:none;
+  z-index:4;
+}
+
+/* Make the orbital field visually dominant. */
+#chronovaWelcome .cx-nova-ring-a{
+  width:100%;
+  height:100%;
+}
+#chronovaWelcome .cx-nova-ring-b{
+  width:79%;
+  height:79%;
+}
+#chronovaWelcome .cx-nova-ring-c{
+  width:57%;
+  height:57%;
+}
+#chronovaWelcome .cx-nova-aura{
+  width:92%;
+  height:92%;
+  opacity:.9;
+}
+#chronovaWelcome .cx-nova-scan-line{
+  width:76%;
+}
+#chronovaWelcome .cx-nova-caption{
+  bottom:-22px;
+}
+
+/* Keep the top brand from fighting the left philosophy block. */
+#chronovaWelcome .cx-welcome-brand{
+  left:7%;
+  top:6%;
+}
+
+/* Responsive: retain the same hierarchy, but stack on phones. */
+@media(max-width:900px){
+  #chronovaWelcome .cx-welcome-copy{
+    left:5%;
+    width:38%;
+  }
+  #chronovaWelcome .cx-welcome-actions{
+    left:5%;
+    width:38%;
+  }
+  #chronovaWelcome .cx-welcome-footer{
+    left:5%;
+    width:38%;
+  }
+  #chronovaWelcome .cx-welcome-nova-stage{
+    left:70%;
+    width:50vw;
+  }
+  #chronovaWelcome::after{left:41%}
+  #chronovaWelcome .cx-welcome-brand{left:5%}
+}
+
+@media(max-width:680px){
+  #chronovaWelcome::after{display:none}
+  #chronovaWelcome .cx-welcome-brand{
+    left:50%;
+    top:4%;
+    transform:translateX(-50%);
+    width:90%;
+    justify-content:center;
+  }
+  #chronovaWelcome .cx-welcome-copy{
+    left:50%;
+    top:23%;
+    width:90%;
+    transform:translateX(-50%);
+    text-align:center;
+  }
+  #chronovaWelcome .cx-welcome-actions{
+    left:50%;
+    bottom:5%;
+    width:90%;
+    transform:translateX(-50%);
+  }
+  #chronovaWelcome .cx-welcome-actions-copy{text-align:center}
+  #chronovaWelcome .cx-welcome-action-buttons{justify-content:center}
+  #chronovaWelcome .cx-welcome-footer{
+    left:50%;
+    bottom:1.5%;
+    width:90%;
+    transform:translateX(-50%);
+  }
+  #chronovaWelcome .cx-welcome-nova-stage{
+    left:50%;
+    top:58%;
+    width:min(360px,82vw);
+    height:min(360px,82vw);
+    transform:translate(-50%,-50%);
+  }
+  #chronovaWelcome .cx-nova-core-shell{
+    width:105px;height:105px;
+  }
+  #chronovaWelcome .cx-nova-core-light{
+    width:36px;height:36px;
+  }
+}
+
+
+/* =========================================================
+   CHRONOVA V9.2.3 — CLEAN ENTRANCE CTA
+   Login/Guest berada tepat di bawah filosofi kiri.
+   Nova orbital tetap dominan di kanan.
+   Responsive untuk laptop + HP.
+   ========================================================= */
+
+/* ---------- DESKTOP: LEFT CONTENT ---------- */
+#chronovaWelcome .cx-welcome-copy{
+  left:7%;
+  top:31%;
+  width:min(450px,34vw);
+  transform:none;
+  z-index:20;
+}
+
+#chronovaWelcome .cx-welcome-copy h1{
+  margin-top:16px;
+  margin-bottom:0;
+  font-size:clamp(54px,5.4vw,82px);
+  line-height:.90;
+}
+
+#chronovaWelcome .cx-welcome-lead{
+  margin-top:18px;
+  margin-bottom:9px;
+  font-size:18px;
+}
+
+#chronovaWelcome .cx-welcome-description{
+  max-width:430px;
+  font-size:12px;
+  line-height:1.72;
+}
+
+/* ---------- CTA: DIRECTLY UNDER PHILOSOPHY ---------- */
+#chronovaWelcome .cx-welcome-actions{
+  position:absolute;
+  left:7%;
+  top:64%;
+  bottom:auto;
+  width:min(450px,34vw);
+  padding:0;
+  margin:0;
+  display:block;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  z-index:40;
+}
+
+/* elegant separator */
+#chronovaWelcome .cx-welcome-actions::before{
+  content:"";
+  display:block;
+  position:static;
+  width:100%;
+  height:1px;
+  margin:0 0 14px;
+  background:linear-gradient(
+    90deg,
+    rgba(143,128,255,.62),
+    rgba(143,128,255,.20) 58%,
+    transparent
+  );
+  box-shadow:0 0 12px rgba(112,96,255,.16);
+}
+
+#chronovaWelcome .cx-welcome-actions-copy{
+  margin:0 0 11px;
+  text-align:left;
+}
+
+#chronovaWelcome .cx-welcome-actions-copy span{
+  margin-bottom:4px;
+  font-size:8px;
+  letter-spacing:2px;
+  color:#9c90ff;
+}
+
+#chronovaWelcome .cx-welcome-actions-copy strong{
+  font-size:12px;
+  color:rgba(255,255,255,.86);
+}
+
+#chronovaWelcome .cx-welcome-action-buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  width:100%;
+}
+
+#chronovaWelcome .cx-welcome-btn{
+  min-width:0;
+  width:100%;
+  min-height:60px;
+  box-sizing:border-box;
+  padding:10px 12px;
+  border-radius:14px;
+}
+
+#chronovaWelcome .cx-welcome-btn-icon{
+  flex:0 0 30px;
+  width:30px;
+  height:30px;
+  border-radius:9px;
+}
+
+#chronovaWelcome .cx-welcome-btn strong{
+  font-size:11px;
+}
+
+#chronovaWelcome .cx-welcome-btn small{
+  font-size:8px;
+}
+
+/* ---------- FOOTER ---------- */
+#chronovaWelcome .cx-welcome-footer{
+  left:7%;
+  right:auto;
+  bottom:3%;
+  width:min(450px,34vw);
+}
+
+/* ---------- KEEP ORBIT CLEARLY ON RIGHT ---------- */
+#chronovaWelcome .cx-welcome-nova-stage{
+  left:69%;
+  top:51%;
+  width:min(620px,48vw);
+  height:min(620px,65vh);
+  transform:translate(-50%,-50%);
+  z-index:10;
+}
+
+/* ---------- TABLET ---------- */
+@media(max-width:1100px){
+  #chronovaWelcome .cx-welcome-copy{
+    left:5%;
+    width:39%;
+    top:30%;
+  }
+
+  #chronovaWelcome .cx-welcome-actions{
+    left:5%;
+    top:64%;
+    width:39%;
+  }
+
+  #chronovaWelcome .cx-welcome-footer{
+    left:5%;
+    width:39%;
+  }
+
+  #chronovaWelcome .cx-welcome-nova-stage{
+    left:70%;
+    width:54vw;
+    height:62vh;
+  }
+}
+
+/* ---------- MOBILE ---------- */
+@media(max-width:680px){
+  #chronovaWelcome{
+    align-items:flex-start;
+    overflow-y:auto;
+    overflow-x:hidden;
+  }
+
+  body.cx-welcome-active{
+    overflow:hidden !important;
+  }
+
+  #chronovaWelcome::after{
+    display:none;
+  }
+
+  #chronovaWelcome .cx-welcome-brand{
+    left:22px;
+    top:18px;
+    transform:none;
+  }
+
+  #chronovaWelcome .cx-welcome-copy{
+    left:50%;
+    top:17%;
+    width:88%;
+    transform:translateX(-50%);
+    text-align:center;
+  }
+
+  #chronovaWelcome .cx-welcome-kicker{
+    font-size:7px;
+  }
+
+  #chronovaWelcome .cx-welcome-copy h1{
+    margin-top:14px;
+    font-size:clamp(44px,14vw,68px);
+    letter-spacing:-2.5px;
+  }
+
+  #chronovaWelcome .cx-welcome-lead{
+    margin-top:14px;
+    font-size:15px;
+  }
+
+  #chronovaWelcome .cx-welcome-description{
+    margin-left:auto;
+    margin-right:auto;
+    max-width:390px;
+    font-size:11px;
+    line-height:1.6;
+  }
+
+  #chronovaWelcome .cx-welcome-accent-line{
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  /* CTA becomes part of the content flow instead of floating off-screen. */
+  #chronovaWelcome .cx-welcome-actions{
+    left:50%;
+    top:49%;
+    bottom:auto;
+    width:88%;
+    transform:translateX(-50%);
+  }
+
+  #chronovaWelcome .cx-welcome-actions-copy{
+    text-align:center;
+  }
+
+  #chronovaWelcome .cx-welcome-action-buttons{
+    grid-template-columns:1fr;
+    gap:8px;
+  }
+
+  #chronovaWelcome .cx-welcome-btn{
+    min-height:55px;
+  }
+
+  /* Orbit sits behind/below CTA on narrow screens. */
+  #chronovaWelcome .cx-welcome-nova-stage{
+    left:50%;
+    top:78%;
+    width:min(350px,86vw);
+    height:min(350px,86vw);
+    transform:translate(-50%,-50%);
+    opacity:.88;
+  }
+
+  #chronovaWelcome .cx-welcome-footer{
+    left:50%;
+    right:auto;
+    bottom:12px;
+    width:88%;
+    transform:translateX(-50%);
+  }
+}
+
+/* ---------- SMALL PHONES ---------- */
+@media(max-width:480px){
+  #chronovaWelcome .cx-welcome-copy{
+    top:15%;
+  }
+
+  #chronovaWelcome .cx-welcome-copy h1{
+    font-size:42px;
+  }
+
+  #chronovaWelcome .cx-welcome-actions{
+    top:47%;
+  }
+
+  #chronovaWelcome .cx-welcome-nova-stage{
+    top:80%;
+    width:300px;
+    height:300px;
+  }
+
+  #chronovaWelcome .cx-welcome-footer{
+    display:none;
+  }
+}
+
+
+/* =========================================================
+   CHRONOVA V9.2.4 — STRUCTURAL CTA FIX
+   CTA is INSIDE the left philosophy column.
+   This intentionally overrides every previous floating CTA rule.
+   ========================================================= */
+
+#chronovaWelcome .cx-welcome-copy{
+  left:7% !important;
+  top:50% !important;
+  width:min(450px,34vw) !important;
+  transform:translateY(-50%) !important;
+  box-sizing:border-box !important;
+  z-index:25 !important;
+}
+
+#chronovaWelcome .cx-welcome-actions{
+  position:static !important;
+  left:auto !important;
+  right:auto !important;
+  top:auto !important;
+  bottom:auto !important;
+  transform:none !important;
+  width:100% !important;
+  margin:26px 0 0 !important;
+  padding:18px 0 0 !important;
+  display:block !important;
+  border:0 !important;
+  border-top:1px solid rgba(145,132,255,.22) !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+  z-index:auto !important;
+}
+
+#chronovaWelcome .cx-welcome-actions::before{
+  display:none !important;
+}
+
+#chronovaWelcome .cx-welcome-actions-copy{
+  margin:0 0 12px !important;
+  text-align:left !important;
+}
+
+#chronovaWelcome .cx-welcome-actions-copy span{
+  display:block !important;
+  margin:0 0 5px !important;
+  font-size:8px !important;
+  letter-spacing:2px !important;
+  color:#9c90ff !important;
+}
+
+#chronovaWelcome .cx-welcome-actions-copy strong{
+  display:block !important;
+  font-size:12px !important;
+  line-height:1.4 !important;
+  color:rgba(255,255,255,.86) !important;
+}
+
+#chronovaWelcome .cx-welcome-action-buttons{
+  display:grid !important;
+  grid-template-columns:1fr 1fr !important;
+  gap:9px !important;
+  width:100% !important;
+}
+
+#chronovaWelcome .cx-welcome-btn{
+  min-width:0 !important;
+  width:100% !important;
+  min-height:58px !important;
+  box-sizing:border-box !important;
+  padding:10px 12px !important;
+  border-radius:14px !important;
+}
+
+/* Keep footer out of the CTA area. */
+#chronovaWelcome .cx-welcome-footer{
+  left:7% !important;
+  right:auto !important;
+  bottom:20px !important;
+  width:min(450px,34vw) !important;
+}
+
+/* Laptop / medium desktop */
+@media (max-width:1100px) and (min-width:681px){
+  #chronovaWelcome .cx-welcome-copy{
+    left:5% !important;
+    width:39% !important;
+    top:50% !important;
+  }
+  #chronovaWelcome .cx-welcome-actions{
+    margin-top:22px !important;
+  }
+  #chronovaWelcome .cx-welcome-footer{
+    left:5% !important;
+    width:39% !important;
+  }
+}
+
+/* Phone: everything in the left column becomes one clean vertical flow. */
+@media (max-width:680px){
+  #chronovaWelcome{
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    align-items:flex-start !important;
+  }
+
+  #chronovaWelcome .cx-welcome-copy{
+    position:absolute !important;
+    left:50% !important;
+    top:15% !important;
+    width:88% !important;
+    transform:translateX(-50%) !important;
+    text-align:center !important;
+  }
+
+  #chronovaWelcome .cx-welcome-actions{
+    position:static !important;
+    width:100% !important;
+    margin-top:22px !important;
+    padding-top:15px !important;
+  }
+
+  #chronovaWelcome .cx-welcome-actions-copy{
+    text-align:center !important;
+  }
+
+  #chronovaWelcome .cx-welcome-action-buttons{
+    grid-template-columns:1fr !important;
+  }
+
+  #chronovaWelcome .cx-welcome-btn{
+    min-height:54px !important;
+  }
+
+  #chronovaWelcome .cx-welcome-nova-stage{
+    left:50% !important;
+    top:78% !important;
+    width:min(350px,86vw) !important;
+    height:min(350px,86vw) !important;
+    transform:translate(-50%,-50%) !important;
+    opacity:.88 !important;
+  }
+
+  #chronovaWelcome .cx-welcome-footer{
+    left:50% !important;
+    bottom:12px !important;
+    width:88% !important;
+    transform:translateX(-50%) !important;
+  }
+}
+
+@media (max-width:480px){
+  #chronovaWelcome .cx-welcome-copy{
+    top:12% !important;
+  }
+  #chronovaWelcome .cx-welcome-actions{
+    margin-top:19px !important;
+  }
+  #chronovaWelcome .cx-welcome-nova-stage{
+    top:80% !important;
+    width:300px !important;
+    height:300px !important;
+  }
+}
