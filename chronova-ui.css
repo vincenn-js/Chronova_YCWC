@@ -192,29 +192,40 @@ input::placeholder {
 }
 
 .cx-side-logo {
-    width: 40px;
-    height: 40px;
-    border-radius: 13px;
-    display: grid;
-    place-items: center;
-    color: #fff;
-    font-weight: 800;
-    font-size: 15px;
-    background: linear-gradient(135deg, #5d55ff, #9a8cff);
-    box-shadow: 0 8px 25px rgba(102, 92, 255, .30);
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
     position: relative;
-    overflow: hidden
+    overflow: visible;
+    padding: 0;
 }
 
-.cx-side-logo:after {
-    content: "";
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    border: 1.5px solid rgba(255, 255, 255, .7);
-    border-radius: 50%;
-    top: 4px;
-    right: 4px
+.cx-side-logo::before,
+.cx-side-logo::after {
+    content: none !important;
+    display: none !important;
+}
+
+.cx-side-logo img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    max-width: none;
+    object-fit: contain;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
 }
 
 .cx-side-brand strong {
@@ -2301,6 +2312,26 @@ body::after {
 .brand .mark {
     box-shadow: 0 0 28px rgba(102,92,255,.28) !important;
 }
+/* Logo image used by the header/sidebar branding. */
+.brand .mark {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+
+.brand .mark::before,
+.brand .mark::after {
+    content: none !important;
+    display: none !important;
+}
+
+.brand .mark img {
+    display: block !important;
+    width: 42px !important;
+    height: 42px !important;
+    object-fit: contain !important;
+}
+
 
 .status-cluster > div,
 .status-cluster > button {

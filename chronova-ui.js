@@ -197,7 +197,7 @@
       <div class="cx-side-brand">
 
         <span class="cx-side-logo">
-          ✦
+          <img src="chronova.svg" alt="ChroNova logo">
         </span>
 
         <span>
@@ -361,7 +361,7 @@
             height:42px;
             border-radius:13px;
           ">
-          ✦
+          <img src="chronova.svg" alt="ChroNova logo">
         </span>
 
         <span
