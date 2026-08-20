@@ -1,6 +1,6 @@
 ========================================================================
 CHRONOVA - AI-Powered Daily Life & Time Optimization
-Submission for YCWC 2026 (Young Creator Web Competition)
+Submission for YCWC 2026 (Young Coder World Cup)
 Theme: AI for Daily Life
 ========================================================================
 
@@ -43,3 +43,4 @@ maupun ketergantungan library node_modules yang membengkak. Hal ini memastikan:
 
 ========================================================================
 Developed with focus on Performance, Clean Code, and Real AI Utility.
+Author : "Vincent William"
